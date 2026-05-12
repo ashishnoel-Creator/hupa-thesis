@@ -486,19 +486,25 @@ section.level2 > section.level3:first-of-type > h3 {
   margin-top: 24px;
 }
 
-/* Mobile contents trigger + scrim hidden on desktop */
+/* Mobile-only elements hidden on desktop */
 .mobile-toc-trigger,
-.mobile-toc-scrim { display: none; }
+.mobile-toc-scrim,
+.sidebar-actions { display: none; }
 
 /* Responsive — tablet down */
 @media (max-width: 980px) {
+  /* Hide the desktop top bar entirely on mobile — let the content breathe */
+  .header { display: none; }
+  .main-wrap { padding-top: 0; }
   .layout { grid-template-columns: 1fr; }
-  .header { left: 0; padding: 0 18px; }
-  .header-meta { font-size: 10px; letter-spacing: 0.08em; }
-  .main { padding: 40px 22px 110px; }
-  h1 { font-size: 34px; }
-  h2 { font-size: 24px; margin-top: 52px; padding-top: 26px; }
-  h3 { font-size: 18px; }
+
+  body { font-size: 17px; line-height: 1.7; -webkit-text-size-adjust: 100%; }
+  .main { padding: 36px 22px 110px; max-width: 100%; }
+
+  h1 { font-size: 36px; line-height: 1.08; }
+  h1 + p { font-size: 11px; line-height: 1.8; margin-bottom: 6px; }
+  h2 { font-size: 26px; margin-top: 56px; padding-top: 28px; }
+  h3 { font-size: 19px; margin-top: 40px; }
 
   /* Sidebar morphs into bottom sheet */
   .sidebar {
@@ -508,53 +514,86 @@ section.level2 > section.level3:first-of-type > h3 {
     left: 0;
     right: 0;
     height: auto;
-    max-height: 78vh;
+    max-height: 82vh;
     border-right: none;
     border-top: 2px solid var(--ink);
-    box-shadow: 0 -10px 40px rgba(26, 45, 92, 0.22);
+    box-shadow: 0 -12px 44px rgba(26, 45, 92, 0.28);
     transform: translateY(100%);
     transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
-    padding: 14px 24px 32px;
+    padding: 10px 22px 32px;
     z-index: 200;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
   .sidebar.open { transform: translateY(0); }
   .sidebar::before {
     content: '';
     display: block;
-    width: 40px;
+    width: 44px;
     height: 4px;
     background: var(--hair-strong);
     border-radius: 2px;
-    margin: 0 auto 18px;
+    margin: 0 auto 14px;
   }
-  .brand-mark { font-size: 18px; margin-bottom: 4px; }
-  .brand-sub { margin-bottom: 18px; }
+  .brand-mark { font-size: 18px; margin-bottom: 2px; }
+  .brand-sub { margin-bottom: 16px; font-size: 9.5px; }
 
-  /* Floating contents trigger */
+  /* PDF action shows inside the bottom sheet on mobile */
+  .sidebar-actions {
+    display: flex;
+    margin: 0 0 18px;
+    padding: 0 0 16px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .sidebar-actions .pdf-btn {
+    display: inline-flex;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 12px 18px;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    border-radius: 0;
+  }
+  .sidebar-actions .pdf-btn svg {
+    width: 14px;
+    height: 14px;
+    stroke-width: 1.6;
+  }
+
+  /* Floating contents trigger — bottom-right pill */
   .mobile-toc-trigger {
     display: inline-flex;
     position: fixed;
     bottom: 20px;
-    left: 50%;
-    transform: translateX(-50%);
+    right: 20px;
+    left: auto;
+    transform: none;
     background: var(--ink);
     color: var(--paper);
     border: none;
-    padding: 12px 22px;
+    padding: 13px 20px;
     font-family: 'Geist Mono', ui-monospace, monospace;
     font-size: 11.5px;
     font-weight: 500;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     cursor: pointer;
     z-index: 150;
-    box-shadow: 0 8px 28px rgba(26, 45, 92, 0.32), 0 2px 8px rgba(26, 45, 92, 0.16);
+    box-shadow: 0 10px 32px rgba(26, 45, 92, 0.38), 0 2px 8px rgba(26, 45, 92, 0.18);
     align-items: center;
     gap: 8px;
+    border-radius: 100px;
     transition: opacity 0.2s ease, transform 0.2s ease, background 0.15s ease, color 0.15s ease;
   }
-  .mobile-toc-trigger:hover,
   .mobile-toc-trigger:active {
     background: var(--amber);
     color: var(--ink);
@@ -568,7 +607,7 @@ section.level2 > section.level3:first-of-type > h3 {
   .mobile-toc-trigger.hidden {
     opacity: 0;
     pointer-events: none;
-    transform: translateX(-50%) translateY(10px);
+    transform: translateY(12px);
   }
 
   /* Scrim */
@@ -576,7 +615,7 @@ section.level2 > section.level3:first-of-type > h3 {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(26, 45, 92, 0.45);
+    background: rgba(26, 45, 92, 0.48);
     opacity: 0;
     pointer-events: none;
     z-index: 180;
@@ -592,32 +631,38 @@ section.level2 > section.level3:first-of-type > h3 {
     display: block;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    font-size: 13.5px;
   }
   .main table tbody td,
   .main table thead th {
-    min-width: 140px;
+    min-width: 130px;
+    padding: 11px 12px;
   }
 
   /* Code blocks can scroll */
-  pre { font-size: 11.5px; padding: 14px 18px; }
+  pre { font-size: 12px; padding: 14px 18px; }
 }
 
 @media (max-width: 540px) {
-  body { font-size: 16px; line-height: 1.68; }
-  h1 { font-size: 28px; line-height: 1.1; }
+  body { font-size: 16.5px; line-height: 1.68; }
+  h1 { font-size: 30px; line-height: 1.1; }
   h1 + p { font-size: 10.5px; line-height: 1.7; }
-  h2 { font-size: 22px; margin-top: 44px; padding-top: 22px; }
-  h3 { font-size: 17px; margin-top: 36px; }
+  h2 { font-size: 23px; margin-top: 46px; padding-top: 22px; }
+  h3 { font-size: 18px; margin-top: 34px; }
   h4 { font-size: 10px; }
-  .header { padding: 0 14px; height: 50px; }
-  .header-meta { font-size: 9px; }
-  .main { padding: 28px 16px 110px; }
-  .main table { font-size: 12px; }
-  .main th, .main td { padding: 8px 9px; }
-  .pdf-btn { padding: 7px 11px; font-size: 9.5px; gap: 5px; }
-  .pdf-btn svg { width: 11px; height: 11px; }
-  .main pre { font-size: 11px; padding: 12px 14px; }
+  .main { padding: 28px 18px 110px; }
+  .main table { font-size: 12.5px; }
+  .main th, .main td { padding: 9px 10px; }
+  .main pre { font-size: 11.5px; padding: 12px 14px; }
   ul, ol { padding-left: 22px; }
+
+  .mobile-toc-trigger {
+    padding: 11px 16px;
+    font-size: 10.5px;
+    bottom: 16px;
+    right: 16px;
+  }
+  .mobile-toc-trigger svg { width: 13px; height: 13px; }
 }
 
 /* Print → PDF */
@@ -785,6 +830,13 @@ section.level2 > section.level3:first-of-type > h3 {
   <aside class="sidebar">
     <div class="brand-mark">HU<span>·</span>PA</div>
     <div class="brand-sub">Market Thesis · May 2026</div>
+
+    <div class="sidebar-actions">
+      <button class="pdf-btn" onclick="window.print()" title="Save as PDF via browser print dialog">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M4 1.5h6L13.5 5v9.5h-9.5z"/><path d="M9.5 1.5V5h4"/><path d="M5.5 8.5h5M5.5 11h5"/></svg>
+        Export as PDF
+      </button>
+    </div>
 
     <div class="toc">
       <div class="toc-label">Contents</div>
