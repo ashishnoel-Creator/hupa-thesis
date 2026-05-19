@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contributor-Network Collection — HuPa Market Thesis</title>
+<meta name="description" content="HuPa thesis on contributor-network data collection platforms (Kled, Micro1, Build AI, Luel and others), buyer-side validation, and the structural moat for hardware-led collection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1A2D5C;        /* deep indigo - primary */
+  --ink-2: #4A4438;      /* warm body text */
+  --mute: #7A7466;       /* warm muted */
+  --mute-2: #9A958C;     /* lighter muted */
+  --paper: #F8F3E9;      /* warm cream background */
+  --paper-2: #F0EBDF;    /* warmer card */
+  --paper-3: #EAE2D0;    /* slightly stronger */
+  --hair: rgba(26, 45, 92, 0.12);
+  --hair-strong: rgba(26, 45, 92, 0.22);
+  --amber: #F4A300;      /* HuPa saffron */
+  --amber-soft: rgba(244, 163, 0, 0.12);
+  --amber-strong: rgba(244, 163, 0, 0.22);
+  --green: #0F5132;
+  --red: #B7402A;
+
+  --sidebar-w: 232px;
+  --header-h: 56px;
+  --content-w: 820px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  background: var(--paper);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink-2);
+  font-family: 'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 16.5px;
+  line-height: 1.7;
+  font-feature-settings: "kern" 1, "liga" 1, "ss01" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Progress bar */
+.progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: transparent;
+  z-index: 200;
+}
+.progress-bar {
+  height: 100%;
+  background: var(--amber);
+  width: 0;
+  transition: width 0.08s linear;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-w);
+  right: 0;
+  height: var(--header-h);
+  background: rgba(248, 243, 233, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hair);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px;
+}
+.header-meta {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-weight: 500;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mute);
+}
+.header-meta b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.header-meta i {
+  color: var(--amber);
+  font-style: normal;
+  padding: 0 4px;
+}
+.pdf-btn {
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  padding: 9px 16px;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 0;
+}
+.pdf-btn:hover {
+  background: var(--amber);
+  color: var(--ink);
+}
+.pdf-btn svg {
+  width: 13px; height: 13px;
+  stroke-width: 1.6;
+}
+
+/* Layout */
+.layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 28px 22px 28px 28px;
+  border-right: 1px solid var(--hair);
+  overflow-y: auto;
+  background: var(--paper);
+}
+.sidebar::-webkit-scrollbar { width: 4px; }
+.sidebar::-webkit-scrollbar-track { background: transparent; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--hair-strong); border-radius: 2px; }
+
+.brand-mark {
+  font-family: 'Geist', sans-serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.brand-mark span {
+  color: var(--amber);
+  padding: 0 2px;
+}
+.brand-sub {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--mute);
+  margin-bottom: 36px;
+}
+
+.toc-label {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--mute);
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hair);
+}
+
+.toc nav ul {
+  list-style: none;
+  margin: 0; padding: 0;
+}
+.toc > nav > ul > li {
+  margin-bottom: 1px;
+}
+
+.toc a {
+  display: block;
+  font-family: 'Geist', sans-serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--ink-2);
+  text-decoration: none;
+  padding: 6px 8px 6px 10px;
+  border-left: 2px solid transparent;
+  border-bottom: none;
+  transition: all 0.12s ease;
+  line-height: 1.35;
+}
+.toc a:hover {
+  color: var(--ink);
+  background: var(--paper-2);
+}
+.toc a.active {
+  color: var(--ink);
+  border-left-color: var(--amber);
+  background: var(--amber-soft);
+  font-weight: 500;
+}
+
+/* Sub-list — collapsed by default, expand only under active parent */
+.toc > nav > ul > li > ul {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.28s ease, margin 0.28s ease;
+  margin: 0;
+  padding-left: 14px;
+  border-left: 1px solid var(--hair);
+  margin-left: 6px;
+}
+.toc > nav > ul > li.active > ul,
+.toc > nav > ul > li:hover > ul {
+  max-height: 800px;
+  margin-top: 2px;
+  margin-bottom: 8px;
+}
+.toc ul ul a {
+  font-size: 12px;
+  color: var(--mute);
+  padding: 4px 8px 4px 10px;
+  font-weight: 400;
+}
+.toc ul ul a:hover {
+  color: var(--ink-2);
+  background: transparent;
+}
+.toc ul ul a.active {
+  color: var(--ink);
+  background: transparent;
+  border-left-color: var(--amber);
+  font-weight: 500;
+}
+
+/* Main */
+.main-wrap {
+  padding-top: var(--header-h);
+}
+.main {
+  max-width: var(--content-w);
+  margin: 0 auto;
+  padding: 56px 40px 120px;
+}
+
+/* Typography */
+h1 {
+  font-family: 'Geist', sans-serif;
+  font-weight: 700;
+  font-size: 48px;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 24px;
+}
+h1 + p {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--mute);
+  line-height: 1.9;
+  margin-bottom: 8px;
+}
+h1 + p strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+h2 {
+  font-family: 'Geist', sans-serif;
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 72px 0 24px;
+  padding-top: 36px;
+  border-top: 1px solid var(--hair);
+  scroll-margin-top: 80px;
+}
+
+h3 {
+  font-family: 'Geist', sans-serif;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  margin: 44px 0 14px;
+  scroll-margin-top: 80px;
+}
+
+h4 {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-weight: 600;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin: 28px 0 10px;
+}
+
+p {
+  margin-bottom: 18px;
+  color: var(--ink-2);
+}
+
+p > strong:first-child {
+  color: var(--ink);
+  font-family: 'Geist', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+
+strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+em {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink);
+  font-size: 1.08em;
+}
+
+a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--amber);
+  transition: all 0.12s;
+  padding-bottom: 1px;
+}
+a:hover {
+  color: var(--amber);
+}
+
+/* Lists */
+ul, ol {
+  padding-left: 24px;
+  margin: 0 0 22px;
+}
+ul li, ol li {
+  margin-bottom: 8px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+ul li::marker {
+  color: var(--amber);
+}
+ol li::marker {
+  color: var(--amber);
+  font-family: 'Geist Mono', monospace;
+  font-weight: 500;
+}
+
+/* Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 28px 0 32px;
+  font-family: 'Geist', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  background: var(--paper);
+  border: 1px solid var(--hair-strong);
+}
+thead {
+  background: var(--paper-2);
+  border-bottom: 1.5px solid var(--ink);
+}
+th {
+  text-align: left;
+  padding: 11px 13px;
+  color: var(--ink);
+  font-family: 'Geist Mono', monospace;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 10.5px;
+  vertical-align: bottom;
+}
+td {
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink-2);
+}
+td strong { color: var(--ink); }
+td a {
+  border-bottom-color: var(--amber);
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: var(--paper-2); }
+
+/* Code */
+code {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.88em;
+  background: var(--paper-2);
+  padding: 1px 6px;
+  border: 1px solid var(--hair);
+  color: var(--ink);
+}
+pre {
+  background: var(--paper-2);
+  border: 1px solid var(--hair);
+  border-left: 3px solid var(--amber);
+  padding: 18px 22px;
+  overflow-x: auto;
+  margin: 24px 0;
+  font-size: 12px;
+  line-height: 1.7;
+  font-family: 'Geist Mono', ui-monospace, monospace;
+}
+pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--ink-2);
+  font-size: inherit;
+}
+
+/* Blockquote */
+blockquote {
+  border-left: 3px solid var(--amber);
+  padding: 4px 0 4px 18px;
+  margin: 22px 0;
+  color: var(--mute);
+}
+blockquote em {
+  color: var(--ink-2);
+}
+
+/* HR — restrained */
+hr {
+  border: none;
+  border-top: 1px solid var(--hair);
+  margin: 44px 0;
+  position: relative;
+}
+hr::before {
+  content: '✦';
+  position: absolute;
+  left: 50%;
+  top: -10px;
+  transform: translateX(-50%);
+  background: var(--paper);
+  color: var(--mute-2);
+  font-size: 12px;
+  padding: 0 12px;
+}
+
+/* Tighter spacing for first section */
+section.level1 > h1 {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+section.level2:first-of-type > h2 {
+  margin-top: 28px;
+  padding-top: 0;
+  border-top: none;
+}
+section.level2 > section.level3:first-of-type > h3 {
+  margin-top: 24px;
+}
+
+/* Mobile-only elements hidden on desktop */
+.mobile-toc-trigger,
+.mobile-toc-scrim,
+.sidebar-actions { display: none; }
+
+/* Responsive — tablet down */
+@media (max-width: 980px) {
+  /* Hide the desktop top bar entirely on mobile — let the content breathe */
+  .header { display: none; }
+  .main-wrap { padding-top: 0; }
+  .layout { grid-template-columns: 1fr; }
+
+  body { font-size: 17px; line-height: 1.7; -webkit-text-size-adjust: 100%; }
+  .main { padding: 36px 22px 110px; max-width: 100%; }
+
+  h1 { font-size: 36px; line-height: 1.08; }
+  h1 + p { font-size: 11px; line-height: 1.8; margin-bottom: 6px; }
+  h2 { font-size: 26px; margin-top: 56px; padding-top: 28px; }
+  h3 { font-size: 19px; margin-top: 40px; }
+
+  /* Sidebar morphs into bottom sheet */
+  .sidebar {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: auto;
+    max-height: 82vh;
+    border-right: none;
+    border-top: 2px solid var(--ink);
+    box-shadow: 0 -12px 44px rgba(26, 45, 92, 0.28);
+    transform: translateY(100%);
+    transition: transform 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 10px 22px 32px;
+    z-index: 200;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .sidebar.open { transform: translateY(0); }
+  .sidebar::before {
+    content: '';
+    display: block;
+    width: 44px;
+    height: 4px;
+    background: var(--hair-strong);
+    border-radius: 2px;
+    margin: 0 auto 14px;
+  }
+  .brand-mark { font-size: 18px; margin-bottom: 2px; }
+  .brand-sub { margin-bottom: 16px; font-size: 9.5px; }
+
+  /* PDF action shows inside the bottom sheet on mobile */
+  .sidebar-actions {
+    display: flex;
+    margin: 0 0 18px;
+    padding: 0 0 16px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .sidebar-actions .pdf-btn {
+    display: inline-flex;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 12px 18px;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    border-radius: 0;
+  }
+  .sidebar-actions .pdf-btn svg {
+    width: 14px;
+    height: 14px;
+    stroke-width: 1.6;
+  }
+
+  /* Floating contents trigger — bottom-right pill */
+  .mobile-toc-trigger {
+    display: inline-flex;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    left: auto;
+    transform: none;
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: 13px 20px;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    z-index: 150;
+    box-shadow: 0 10px 32px rgba(26, 45, 92, 0.38), 0 2px 8px rgba(26, 45, 92, 0.18);
+    align-items: center;
+    gap: 8px;
+    border-radius: 100px;
+    transition: opacity 0.2s ease, transform 0.2s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .mobile-toc-trigger:active {
+    background: var(--amber);
+    color: var(--ink);
+  }
+  .mobile-toc-trigger svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    stroke-width: 1.6;
+  }
+  .mobile-toc-trigger.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(12px);
+  }
+
+  /* Scrim */
+  .mobile-toc-scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 45, 92, 0.48);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 180;
+    transition: opacity 0.32s ease;
+  }
+  .mobile-toc-scrim.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Horizontally-scrollable tables on small screens */
+  .main table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    font-size: 13.5px;
+  }
+  .main table tbody td,
+  .main table thead th {
+    min-width: 130px;
+    padding: 11px 12px;
+  }
+
+  /* Code blocks can scroll */
+  pre { font-size: 12px; padding: 14px 18px; }
+}
+
+@media (max-width: 540px) {
+  body { font-size: 16.5px; line-height: 1.68; }
+  h1 { font-size: 30px; line-height: 1.1; }
+  h1 + p { font-size: 10.5px; line-height: 1.7; }
+  h2 { font-size: 23px; margin-top: 46px; padding-top: 22px; }
+  h3 { font-size: 18px; margin-top: 34px; }
+  h4 { font-size: 10px; }
+  .main { padding: 28px 18px 110px; }
+  .main table { font-size: 12.5px; }
+  .main th, .main td { padding: 9px 10px; }
+  .main pre { font-size: 11.5px; padding: 12px 14px; }
+  ul, ol { padding-left: 22px; }
+
+  .mobile-toc-trigger {
+    padding: 11px 16px;
+    font-size: 10.5px;
+    bottom: 16px;
+    right: 16px;
+  }
+  .mobile-toc-trigger svg { width: 13px; height: 13px; }
+}
+
+/* Print → PDF */
+@media print {
+  @page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+  }
+  html { scroll-behavior: auto; }
+  body {
+    background: #FFFFFF;
+    color: #1A2D5C;
+    font-family: 'Geist', sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.5;
+  }
+  ::selection { background: transparent; }
+  .progress, .header, .sidebar { display: none !important; }
+  .layout { display: block; }
+  .main-wrap { padding-top: 0; }
+  .main {
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+  h1 {
+    font-size: 24pt;
+    color: #1A2D5C;
+    margin: 0 0 12pt;
+    page-break-after: avoid;
+  }
+  h1 + p {
+    font-size: 8pt;
+    color: #7A7466;
+    margin-bottom: 18pt;
+  }
+  h1 + p strong { color: #1A2D5C; }
+  h2 {
+    font-size: 16pt;
+    color: #1A2D5C;
+    margin: 22pt 0 10pt;
+    padding-top: 14pt;
+    page-break-before: always;
+    page-break-after: avoid;
+    border-top: 1px solid #D8D4CA;
+  }
+  section.level2:first-of-type > h2 {
+    page-break-before: avoid;
+  }
+  h3 {
+    font-size: 12pt;
+    color: #1A2D5C;
+    margin: 16pt 0 8pt;
+    page-break-after: avoid;
+  }
+  h4 {
+    font-size: 9pt;
+    color: #B8810C;
+    font-family: 'Geist Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin: 12pt 0 6pt;
+    page-break-after: avoid;
+  }
+  p {
+    margin-bottom: 9pt;
+    color: #4A4438;
+    orphans: 3;
+    widows: 3;
+  }
+  p > strong:first-child {
+    color: #1A2D5C;
+  }
+  strong { color: #1A2D5C; }
+  em { color: #1A2D5C; font-family: 'Instrument Serif', serif; }
+  a {
+    color: #1A2D5C;
+    border-bottom: 1px solid #F4A300;
+    text-decoration: none;
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 7.5pt;
+    color: #999;
+    font-family: 'Geist Mono', monospace;
+    word-break: break-all;
+    border-bottom: none;
+  }
+  a[href^="#"]::after { content: ""; }
+  table {
+    font-size: 8.5pt;
+    background: #FFF;
+    border: 1px solid #C8C0B0;
+    page-break-inside: avoid;
+    margin: 12pt 0;
+  }
+  thead {
+    background: #F4ECDA;
+    border-bottom: 1.5px solid #1A2D5C;
+  }
+  th {
+    color: #1A2D5C;
+    font-size: 8pt;
+    padding: 6pt 8pt;
+  }
+  td {
+    border-bottom: 1px solid #E0DCD0;
+    color: #4A4438;
+    padding: 6pt 8pt;
+  }
+  tbody tr:hover { background: none; }
+  td strong { color: #1A2D5C; }
+  code {
+    background: #F4ECDA;
+    color: #1A2D5C;
+    border: 1px solid #D8D0BC;
+    font-size: 0.88em;
+  }
+  pre {
+    background: #FAF6EC;
+    border: 1px solid #D8D0BC;
+    border-left: 2pt solid #F4A300;
+    padding: 9pt 11pt;
+    font-size: 8pt;
+    page-break-inside: avoid;
+    margin: 9pt 0;
+  }
+  pre code { color: #4A4438; }
+  ul li, ol li { margin-bottom: 4pt; color: #4A4438; }
+  ul li::marker, ol li::marker { color: #F4A300; }
+  hr {
+    border-top: 1px solid #D8D4CA;
+    margin: 14pt 0;
+  }
+  hr::before {
+    background: #FFF;
+    color: #999;
+  }
+  blockquote {
+    border-left: 2pt solid #F4A300;
+    color: #7A7466;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+
+<div class="header">
+  <div class="header-meta"><b>HU<i>·</i>PA</b> &nbsp; Market Thesis Market Thesis &nbsp;·&nbsp; Egocentric Annotation 2026nbsp;·Market Thesis &nbsp;·&nbsp; Egocentric Annotation 2026nbsp; Contributor Networks 2026</div>
+  <button class="pdf-btn" onclick="window.print()" title="Save as PDF via browser print dialog">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M4 1.5h6L13.5 5v9.5h-9.5z"/><path d="M9.5 1.5V5h4"/><path d="M5.5 8.5h5M5.5 11h5"/></svg>
+    Export PDF
+  </button>
+</div>
+
+<button class="mobile-toc-trigger" id="mobileTocTrigger" aria-label="Open contents menu">
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" stroke-linecap="round"/></svg>
+  Contents
+</button>
+<div class="mobile-toc-scrim" id="mobileTocScrim" aria-hidden="true"></div>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand-mark">HU<span>·</span>PA</div>
+    <div class="brand-sub">Market Thesis · May 2026</div>
+
+    <div class="sidebar-actions">
+      <button class="pdf-btn" onclick="window.print()" title="Save as PDF via browser print dialog">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor"><path d="M4 1.5h6L13.5 5v9.5h-9.5z"/><path d="M9.5 1.5V5h4"/><path d="M5.5 8.5h5M5.5 11h5"/></svg>
+        Export as PDF
+      </button>
+    </div>
+
+    <div class="toc">
+      <div class="toc-label">Contents</div>
+      <nav><ul id="tocList"></ul></nav>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+  <main class="main">
+<section
+id="contributor-network-data-collection-platforms-a-thesis-for-hupa"
+class="level1">
+<h1>Contributor-Network Data Collection Platforms — A Thesis for
+HuPa</h1>
+<p><strong>Status:</strong> Research draft, May 2026
+<strong>Author:</strong> Research for HuPa (Figure-AI-spec-compliant
+head-mounted cameras for egocentric data collection)
+<strong>Scope:</strong> Apps and marketplaces that recruit individuals
+(gig workers, consumers) to record video/sensor data on phones or
+wearables and resell it to AI / robotics buyers.
+<strong>Window:</strong> Roughly Nov 2025 – May 2026, the period when
+this category exploded from “interesting idea” into a recognisable,
+well-funded segment.</p>
+<hr />
+<section id="tldr-for-the-founder" class="level2">
+<h2>TL;DR (for the founder)</h2>
+<ol type="1">
+<li><strong>Kled is a Solana-token-backed consumer data
+marketplace</strong> — not a robotics-first ego-data company. The
+robotics narrative is one of several verticals, riding the same upload
+pipe as photos, voice, medical records and IP. The hard signal: 200K
+DAU, $9–10M raised, $100M paper valuation, and <strong>the Nigeria
+collapse (95% fraud rate, 25K users IP-banned)</strong> which is the
+single most useful data point in this whole landscape: it proves the
+consumer-app model breaks under adversarial conditions in exactly the
+geographies HuPa is targeting.</li>
+<li><strong>The category is bigger than the brief suggested.</strong>
+Beyond the names you already had, the meaningful additions are
+<strong>Luel ($31.2M seed, GC+Lightspeed), Sunain (LA + 4 countries,
+custom wrist cameras), Cortex AI (YC F25, workplace marketplace), Build
+AI (Egocentric-1M, 14K factory workers in SE Asia), Reborn (ReboCap,
+160K MAU, Solana), PrismaX (a16z $11M, teleop), Frodobots/BitRobot
+(DePIN), Mercor (now $500M ARR, robotics ramp), Surge AI ($1.2B ARR,
+robotics ramp), DoorDash Tasks (8M-courier base)</strong>, plus the
+integrators <strong>iMerit, Macgence, Objectways, Appen, Lightwheel
+($140M+ raised in 1B yuan round)</strong>. Counting integrators, the
+addressable peer set is <strong>20+ platforms</strong>, not 10–15.</li>
+<li><strong>Buyers are paying, but unevenly.</strong> The strongest
+revenue signals are concentrated in 4 names: <strong>Mercor ($500M ARR,
+OpenAI/Anthropic/Meta/Google/Microsoft confirmed), Surge AI ($1.2B ARR),
+Scale AI (legacy + 100K+ hours physical AI), Encord ($60M Series C at
+$550M, 10x revenue surge, Woven/Zipline/Skydio named).</strong>
+Everything else is either pre-revenue, marketing on promise, or living
+on token/seed cash.</li>
+<li><strong>Yield is the structural killer of consumer apps.</strong>
+Micro1 publishes <strong>50% reject</strong>. Kled publishes <strong>95%
+reject in Nigeria, &lt;10% in SE Asia.</strong> That spread tells you
+everything: where regulation/identity verification is weak and the
+dollar-per-hour matters most, fraud eats yield, and the unit economics
+flip negative.</li>
+<li><strong>Connectivity is a paper problem in India, a real problem in
+rural SE Asia/Africa.</strong> India offers some of the world’s lowest
+mobile data costs (~$0.10–0.17/GB, Jio rural 5G at 71.8% availability,
+~9 Mbps median upload). For HuPa’s India-operator network,
+<strong>broadband is not the binding constraint</strong>. It is in rural
+Africa and parts of LATAM. The implication: prefer SD-card-on-pickup
+over real-time upload anywhere outside Tier-1/2 India.</li>
+<li><strong>Industrial collection is the moat.</strong> Almost no
+contributor-network platform has clean factory access. Awign has it via
+the gig-supervisor model. Build AI has it via Eddy Xu personally
+embedding in 85 SE Asian factories. Cortex AI is <em>paying
+workplaces</em> to host data sessions. Everyone else is doing
+homes/restaurants/retail because <strong>factories don’t let randoms
+walk in with cameras.</strong> This is HuPa’s strongest wedge.</li>
+<li><strong>The hardware-vs-app split is bifurcating.</strong> App-only
+plays (Kled, Luel mostly, DoorDash, Mercor) are scaling reach but
+bleeding yield. Hardware-bundled plays (Build AI, Sunain wrist cams,
+Human Archive 1,000+ rigs, Reborn ReboCap, Lightwheel EgoSuite, Cortex
+AI) are slower to scale but produce dataset-grade output. <strong>The
+trend in 2026 is toward hardware-bundled.</strong> Three reasons: yield,
+IMU/depth requirements VLA models want, and the Figure-AI/Project-Go-Big
+spec arms race.</li>
+<li><strong>HuPa’s smart play is hardware-as-spec layer + India operator
+network + industrial wedge</strong> — i.e., sell hardware + curation to
+the integrators (Awign, Humyn Labs, EgoData, Labellerr), not compete
+with the consumer-app platforms. The contributor networks will collapse
+on yield in exactly the markets HuPa targets. Hardware is what
+survives.</li>
+</ol>
+<hr />
+</section>
+<section id="section-1-what-is-kled-deep-dive" class="level2">
+<h2>Section 1 — What is Kled? (Deep Dive)</h2>
+<section id="the-bones" class="level3">
+<h3>1.1 The bones</h3>
+<p>Kled is a <strong>decentralized consumer data marketplace</strong>
+built on Solana, operated by <strong>Nitrility Inc.</strong>, founded
+<strong>2025</strong> by <strong>Avi Patel</strong> (22 years old as of
+May 2026). Patel previously founded a music-licensing marketplace also
+called Nitrility. The company headquarters is transitioning from New
+York to San Francisco.</p>
+<p>The product is two-sided: - <strong>Consumer side</strong>: a mobile
+app that pays users to upload personal data — videos, photos, voice,
+transcriptions, documents, music. Top earners reportedly clear
+~$7,400/month, top 5% average ~$600/month, others much less. -
+<strong>Enterprise side</strong>: Kled aggregates, anonymises, and
+“rights-clears” the uploads, then licenses them as training-ready
+datasets to AI labs and enterprises. Named clients on the marketing
+page: <strong>Superpower, Nexar, Dupe</strong> (<a
+href="https://www.kled.ai/blog/the-company-that-will-solve-the-100-trillion-human-data-problem">kled.ai
+blog</a>). No frontier-lab logos disclosed.</p>
+<p>Native token: <strong>$KLED</strong>, ~1B circulating supply, traded
+~$0.012–$0.014 in early 2026, market cap roughly $12–14M (<a
+href="https://laikalabs.ai/market-intelligence/kled-ai-data-marketplace">Laika
+Labs</a>).</p>
+</section>
+<section id="the-capital-stack" class="level3">
+<h3>1.2 The capital stack</h3>
+<ul>
+<li><strong>Seed round: $5.5M in March 2026</strong>, bringing total
+funding to ~$9–10M.</li>
+<li><strong>Lead investors</strong>: K5 Global, Parable VC,
+<strong>Sebastian Thrun</strong> (Waymo founder), <strong>Aglaé
+Ventures</strong> (Bernard Arnault), with celebrity / sports-figure
+angels including Golden State Warriors associates (<a
+href="https://www.panewslab.com/en/articles/019cdb04-2df0-704f-9912-69d6340375e0">PANews</a>,
+<a
+href="https://finance.yahoo.com/news/kled-ai-surges-100-million-194000839.html">Yahoo
+Finance</a>).</li>
+<li><strong>Valuation</strong>: $100M paper valuation (December 2025),
+per their own announcements.</li>
+<li>An earlier reported <strong>$2M at $40M</strong> round also exists
+in the public record (<a
+href="https://meme-insider.com/en/article/kled-ai-raises-2m-at-40m-valuation-backed-by-top-vcs-for-ai-data-future/">Meme
+Insider</a>).</li>
+</ul>
+</section>
+<section id="the-traction-their-numbers" class="level3">
+<h3>1.3 The traction (their numbers)</h3>
+<ul>
+<li>~<strong>200,000 daily active users</strong> within 30 days of
+launch (<a
+href="https://www.founded.com/kled-ai-app-pays-for-data-used-to-train-ai/">founded.com</a>).</li>
+<li><strong>3–4.5M files uploaded daily</strong>.</li>
+<li><strong>#1 on App Store Finance category</strong> in multiple
+countries “with 0 marketing”.</li>
+<li><strong>140,000+ mainstream IPs</strong> licensed (film/TV).</li>
+<li><strong>50M anonymised patient medical records</strong>, military
+footage, “robotics datasets,” enterprise comms.</li>
+<li>Cumulative payouts to users: <strong>$300K–$600K</strong> as of
+early May 2026 (<a
+href="https://www.techbuzz.ai/articles/kled-s-colonial-supply-chain-cracks-in-nigeria">techbuzz.ai</a>).</li>
+<li>“$30M+ in pipeline” claimed for data purchases. “$1B in projected IP
+rights” claimed (this is the kind of number a 22-year-old founder puts
+on a deck, not a board-approved metric — flag as
+ESTIMATE/marketing).</li>
+</ul>
+</section>
+<section id="the-nigeria-collapse-the-most-important-kled-fact"
+class="level3">
+<h3>1.4 The Nigeria collapse — the most important Kled fact</h3>
+<p>In <strong>early May 2026</strong>, Kled imposed an <strong>IP-level
+ban on Nigeria</strong>, removing the app from the Nigerian App Store
+and locking out <strong>~25,000 active Nigerian users</strong>, after
+Patel publicly stated that Nigeria had a <strong>95% fraud rate</strong>
+(<a
+href="https://techweez.com/2026/05/05/kled-nigeria-exit/">Techweez</a>,
+<a
+href="https://www.premiumtimesng.com/business/business-news/877157-kled-ai-removes-app-from-nigerian-app-store-over-fake-data.html">Premium
+Times</a>, <a
+href="https://www.channelstv.com/2026/05/05/us-data-firm-removes-kled-app-in-nigeria-over-95-fraud-rate/">Channels
+TV</a>).</p>
+<p>What “95%” meant, per Patel directly: - Black screens - Duplicate
+photos - Internet-scraped images - AI-generated images - And the kicker:
+<strong>500+ fake Japanese passports submitted in a single 48-hour
+window</strong> by Nigerians attempting to register as Japanese
+nationals to chase higher per-task pay (US/JP users earn 3x what
+India/Vietnam users earn).</p>
+<p>A separate report from Technext24 frames a <strong>94.2% fraud rate
+from a 10M-upload sample</strong> in Nigeria (<a
+href="https://technext24.com/2026/05/07/kled-ai-accused-data-privacy-breaches/">Technext24</a>),
+and Nigerian digital-rights researchers are pursuing <strong>separate
+data-privacy violations</strong> — Kled is not registered with the
+Nigeria Data Protection Commission, filed no compliance audits, has no
+local data protection officer, and the user agreement forces Nigerian
+users to “irrevocably sell” content under Delaware law. The same article
+alleges the team sold ~$500K of $KLED token after announcing a public
+buyback.</p>
+<p><strong>Counter-data point from Patel</strong>: Malaysia, Indonesia
+and the Philippines run <strong>under 10% fraud</strong> despite being
+larger markets (<a
+href="https://www.techbuzz.ai/articles/kled-s-colonial-supply-chain-cracks-in-nigeria">techbuzz.ai</a>).
+This is the cleanest published yield-by-geography number in the entire
+category.</p>
+</section>
+<section id="read-on-kled" class="level3">
+<h3>1.5 Read on Kled</h3>
+<p>Kled is <strong>not</strong> primarily a robotics ego-data company.
+It is a consumer-data marketplace that <em>includes</em> a robotics line
+item alongside photos, IP, medical, and military. The robotics framing
+on their blog (“solve the $100T human data problem”) is positioning, not
+core business.</p>
+<p>The Nigeria event is bad news for them and <strong>good news for
+HuPa’s thesis</strong>: it is the first widely-reported,
+founder-confirmed instance of a contributor-network platform collapsing
+under fraud in a low-income/high-incentive geography. It validates two
+structural claims HuPa can lean on: 1. Pure-software, opt-in,
+consumer-pay-per-upload doesn’t survive contact with adversarial users.
+2. The geographies where labour is cheap enough for the unit economics
+to work are also the geographies where identity-verification
+infrastructure is weakest and AI-generated forgeries are easiest.</p>
+<hr />
+</section>
+</section>
+<section id="section-2-the-full-landscape" class="level2">
+<h2>Section 2 — The Full Landscape</h2>
+<section id="master-table" class="level3">
+<h3>2.1 Master table</h3>
+<p>Sorted into three tiers: (A) consumer-app marketplaces, (B)
+gig/professional contributor networks, (C) hardware-bundled /
+workplace-bundled. Already-known names are marked <em>KNOWN</em>.</p>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Tier</th>
+<th>HQ</th>
+<th>Model</th>
+<th>Hardware / App</th>
+<th>Confirmed Customers</th>
+<th>Funding / Revenue</th>
+<th>Notable Metric</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Kled</strong> <em>KNOWN-extension</em></td>
+<td>A</td>
+<td>NY→SF, US</td>
+<td>Consumer marketplace, $KLED token</td>
+<td>App-only</td>
+<td>Superpower, Nexar, Dupe (named, small)</td>
+<td>$9–10M raised, $100M paper val</td>
+<td>200K DAU; <strong>95% Nigeria fraud</strong></td>
+</tr>
+<tr>
+<td><strong>DoorDash Tasks</strong></td>
+<td>A</td>
+<td>SF, US</td>
+<td>Repurposed gig courier network</td>
+<td>App-only (phone)</td>
+<td>“Retail, insurance, hospitality, technology” partners (unnamed);
+<strong>Waymo confirmed</strong> for door-close task</td>
+<td>DoorDash is public ($60B+ mcap); Tasks is new line</td>
+<td>8M US couriers as supply; March 2026 launch</td>
+</tr>
+<tr>
+<td><strong>Luel</strong> <em>KNOWN-extension</em></td>
+<td>A</td>
+<td>US (YC W26)</td>
+<td>Two-sided rights-cleared marketplace</td>
+<td>App-only mostly</td>
+<td>“Generative AI labs, robotics, social platforms, universities,
+hospitals, banks, ML research groups” (unnamed)</td>
+<td><strong>$31.2M seed (one of the largest in YC history)</strong>, GC
++ Lightspeed + Paul Graham + xAI/Apple/Microsoft execs</td>
+<td>500K contributors / 96 countries; 1M+ submissions; 40+ active
+campaigns; 3M+ “vetted”</td>
+</tr>
+<tr>
+<td><strong>Micro1</strong> <em>KNOWN</em></td>
+<td>A→B hybrid</td>
+<td>Palo Alto, US</td>
+<td>Expert + ego-data network, now shipping Ray-Ban glasses</td>
+<td>Hybrid (was app, now glasses)</td>
+<td><strong>Microsoft confirmed</strong>; Fortune 100s</td>
+<td><strong>$35M Series A at $500M val (2025), $100M+ ARR (Dec
+2025)</strong></td>
+<td>4,000 workers / 71 countries; <strong>~50% videos
+rejected</strong></td>
+</tr>
+<tr>
+<td><strong>Mercor</strong></td>
+<td>A</td>
+<td>US</td>
+<td>Expert hiring + data labeling</td>
+<td>App-only</td>
+<td><strong>OpenAI, Anthropic, Meta, Google, Microsoft, Amazon,
+Nvidia</strong></td>
+<td><strong>$500M ARR</strong>, $10B val ($350M Series C, Oct 2025).
+Late-March 2026 LiteLLM supply-chain breach paused Meta work.</td>
+<td>$1.5M/day paid out to contractors</td>
+</tr>
+<tr>
+<td><strong>Surge AI</strong></td>
+<td>A→B</td>
+<td>US</td>
+<td>Bootstrapped data annotation, expanding into RLHF + physical AI</td>
+<td>App-only</td>
+<td><strong>OpenAI, Google, Anthropic, Microsoft, Meta</strong></td>
+<td><strong>$1.2B ARR (2024), bootstrapped</strong>; raising $1B at
+$15B+ val (July 2025)</td>
+<td>Largest competitor to Scale; ~12 frontier-lab anchor customers</td>
+</tr>
+<tr>
+<td><strong>Scale AI</strong></td>
+<td>A→C hybrid</td>
+<td>SF, US</td>
+<td>Labeling + 100K+ hour ego pipeline + Scale Labs (March 2026)</td>
+<td>Hybrid: app pipeline + <strong>UR AI Trainer hardware</strong></td>
+<td>Universal Robots (named partner); Meta as parent ($14.3B 49%
+stake)</td>
+<td>Meta-backed</td>
+<td>100K+ production hours; partnerships with UR</td>
+</tr>
+<tr>
+<td><strong>Humyn Labs</strong> <em>KNOWN</em></td>
+<td>A→B</td>
+<td>India + Middle East / LATAM</td>
+<td>“Source-first” ego + voice + sim</td>
+<td>Hybrid</td>
+<td>“Frontier tech companies” (unnamed)</td>
+<td><strong>$20M committed April 2026</strong> (<a
+href="https://www.indianweb2.com/2026/04/humyn-labs-commits-20m-to-build-human.html">IndianWeb2</a>)</td>
+<td>33 languages, 4-region footprint</td>
+</tr>
+<tr>
+<td><strong>Sunain</strong></td>
+<td>A→C</td>
+<td>Los Angeles, US (+ Turkey, SG, Canada, Malaysia)</td>
+<td>Custom-wrist-camera network</td>
+<td><strong>Hardware-bundled (custom wrist cameras)</strong></td>
+<td>Robotics labs (unnamed)</td>
+<td>Pre-disclosed (CEO Shahbaz Magsi)</td>
+<td>1,400+ LA contributors; 25K across 30 countries</td>
+</tr>
+<tr>
+<td><strong>Build AI</strong> <em>KNOWN-extension</em></td>
+<td>C</td>
+<td>US (founder in SE Asia)</td>
+<td>Custom head-mounted glasses deployed in factories; open-source
+dataset model</td>
+<td><strong>Custom hardware-bundled</strong></td>
+<td>Open-source: 18K downloads, 2M pageviews in weeks. Customers
+undisclosed.</td>
+<td>$15M total ($5M seed from Abstract / Pear / HF0 + extension); turned
+down $25M</td>
+<td><strong>14,228 SE Asian factory workers, 85 facilities, 1M+ hours
+(Egocentric-1M, Apr 2026), Apache 2.0</strong></td>
+</tr>
+<tr>
+<td><strong>Cortex AI</strong></td>
+<td>C</td>
+<td>SF, US</td>
+<td>“Cortex Marketplace” — workplaces paid to host capture sessions</td>
+<td>Hardware (sends rigs)</td>
+<td>Frontier labs (unnamed)</td>
+<td>YC F25; seed undisclosed</td>
+<td>Co-founder Lucas Ngoo (ex-Carousell CTO, $1B+ exit)</td>
+</tr>
+<tr>
+<td><strong>Human Archive</strong> <em>KNOWN</em></td>
+<td>C</td>
+<td>US</td>
+<td>Custom rigs + national partnerships</td>
+<td><strong>Hardware-bundled, 1,000+ custom rigs</strong></td>
+<td>“World’s labs and Fortune 100s” (unnamed)</td>
+<td>YC W26; UC Berkeley + Stanford backers</td>
+<td><strong>50K+ contributors, 125+ national partnerships, up to 8,000
+hrs/day, multimodal: RGB + stereo depth + tactile gloves + IMU + wrist
+cams</strong></td>
+</tr>
+<tr>
+<td><strong>Awign Robotech Egocentric</strong> <em>KNOWN</em></td>
+<td>B</td>
+<td>Bangalore</td>
+<td>Gig workforce; supervisor-led; outcome-based pricing</td>
+<td>Phone + GoPro mounts</td>
+<td>Tata, Swiggy, Infosys (general gig); robotics customers unnamed</td>
+<td>$15M (Bertelsmann, Amicus, 2022); robotech is a new line</td>
+<td><strong>1.5M gig workers in 1,000+ Indian cities, 1,000+ hrs/day
+egocentric, 98%+ annotation accuracy claimed, factory access in
+India</strong></td>
+</tr>
+<tr>
+<td><strong>EgoData (ego-data.com)</strong> <em>KNOWN</em></td>
+<td>B</td>
+<td>Bengaluru + NY</td>
+<td>Partner network of home-service pros + factories</td>
+<td>Head/chest mount options</td>
+<td>Unnamed</td>
+<td>Private</td>
+<td>Indian factories, homes, construction; consent-first protocols</td>
+</tr>
+<tr>
+<td><strong>Labellerr</strong> <em>KNOWN</em></td>
+<td>B</td>
+<td>San Francisco + Chandigarh</td>
+<td>Annotation-first, expanded to capture</td>
+<td>Wearable rigs + robot-mounted cameras</td>
+<td>Robotics teams (unnamed)</td>
+<td>$225K seed (Jan 2024); LEAP AHEAD + Innovation Mission Punjab</td>
+<td>India + US</td>
+</tr>
+<tr>
+<td><strong>Claru</strong> <em>KNOWN-extension</em></td>
+<td>B</td>
+<td>US (Reka AI Inc.)</td>
+<td>Curated egocentric collection</td>
+<td>GoPro + DJI + smartphones</td>
+<td>“Frontier lab” (unnamed)</td>
+<td>Pre-disclosed</td>
+<td><strong>386K+ clips, 500+ contributors, 4M+ annotations, 100+
+cities</strong></td>
+</tr>
+<tr>
+<td><strong>Lightwheel (EgoSuite)</strong></td>
+<td>B/C</td>
+<td>China</td>
+<td>Industrial-scale ego capture</td>
+<td>Multi-modal capture devices</td>
+<td>“Industry + research” (unnamed)</td>
+<td><strong>~$140M+ (1B yuan A++/A+++)</strong>, New Hope, Aux, Jiantou
+Huake et al.</td>
+<td><strong>300K+ hours delivered, 10K+ task types, 500+ real-world
+settings</strong></td>
+</tr>
+<tr>
+<td><strong>Reborn</strong></td>
+<td>C+DePIN</td>
+<td>Crypto-native</td>
+<td>ReboCap mocap kit + smartphone</td>
+<td><strong>Hardware-bundled (ReboCap)</strong></td>
+<td><strong>Galbot, Noematrix, Unitree, Booster, Swiss Mile, Agile
+Robots (partnerships, paid pilots)</strong></td>
+<td>Pre-token, “organic” growth</td>
+<td><strong>5,000 ReboCaps shipped, 160K MAU</strong></td>
+</tr>
+<tr>
+<td><strong>PrismaX</strong></td>
+<td>C+DePIN</td>
+<td>US (a16z CSX)</td>
+<td>Teleop marketplace, motion + sensor capture</td>
+<td>Hardware (teleop rigs)</td>
+<td>Robot labs (unnamed)</td>
+<td><strong>$11M seed, a16z CSX + Volt + Stanford BBF + Symbolic +
+Virtuals</strong></td>
+<td>Token incentive model coming</td>
+</tr>
+<tr>
+<td><strong>Frodobots / BitRobot</strong></td>
+<td>C+DePIN</td>
+<td>Crypto-native</td>
+<td>Sidewalk robots, audio + GPS + video</td>
+<td>Hardware-bundled</td>
+<td>Researchers; FrodoBots-2K dataset on HF</td>
+<td>$6M raised</td>
+<td>Solana-based DePIN network</td>
+</tr>
+<tr>
+<td><strong>Appen</strong></td>
+<td>B</td>
+<td>Australia (global)</td>
+<td>Enterprise data services</td>
+<td>App + occasional hardware</td>
+<td>Tesla, ABB (historical); Ego4D contributor</td>
+<td>Public (NYSE-AUS)</td>
+<td>1M+ contributors / 170+ countries</td>
+</tr>
+<tr>
+<td><strong>Labelbox / Alignerr</strong></td>
+<td>B</td>
+<td>US</td>
+<td>Annotation + Alignerr expert network</td>
+<td>Mostly app + 3rd-party hardware</td>
+<td>Unnamed</td>
+<td>Private</td>
+<td>1.5M+ knowledge workers, 50K+ PhDs</td>
+</tr>
+<tr>
+<td><strong>iMerit</strong></td>
+<td>B</td>
+<td>India + US</td>
+<td>Managed workforce + annotation</td>
+<td>Mostly annotation</td>
+<td>Robotics teams</td>
+<td>Private, multiple rounds</td>
+<td>Long-running player, large India ops</td>
+</tr>
+<tr>
+<td><strong>Macgence</strong></td>
+<td>B</td>
+<td>India</td>
+<td>Annotation + ego pipeline</td>
+<td>Annotation</td>
+<td>Unnamed</td>
+<td>Private</td>
+<td>India player</td>
+</tr>
+<tr>
+<td><strong>Objectways</strong></td>
+<td>B</td>
+<td>India + US</td>
+<td>Managed services capture-to-delivery</td>
+<td>Wearable cams + head-mounted</td>
+<td>Unnamed</td>
+<td>Private</td>
+<td>Managed workflows</td>
+</tr>
+<tr>
+<td><strong>Meta Project Aria (Gen 2)</strong></td>
+<td>C</td>
+<td>Meta</td>
+<td>Research glasses, not a marketplace, but feeds 300+ academic labs in
+27 countries</td>
+<td><strong>Hardware (Aria glasses)</strong></td>
+<td>Georgia Tech (EgoMimic, 400% perf gain), Bristol, BMW</td>
+<td>Meta internal</td>
+<td>1,000+ Aria Gen 1 devices distributed; Gen 2 rolling out Q2
+2026</td>
+</tr>
+<tr>
+<td><strong>Figure AI + Brookfield</strong></td>
+<td>C</td>
+<td>US</td>
+<td>Vertically-integrated — Figure does its own data via <strong>passive
+recording in Brookfield homes</strong> (~100K residential units)</td>
+<td>Hardware</td>
+<td>Internal-only (Figure trains Helix on this)</td>
+<td>Figure has $700M+ from MSFT/Nvidia/OpenAI/Bezos, $39B paper val</td>
+<td>This is a <em>captive</em> dataset, not a marketplace, but it shapes
+the spec everyone else chases</td>
+</tr>
+<tr>
+<td><strong>NYU + Project Aria (academic example)</strong></td>
+<td>C</td>
+<td>NYC</td>
+<td>Researchers using Aria glasses</td>
+<td>Hardware (Aria)</td>
+<td>Academic</td>
+<td>Academic</td>
+<td>Single example: 20 min of glasses-recorded data → general-purpose
+robot navigation</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="what-this-table-tells-you" class="level3">
+<h3>2.2 What this table tells you</h3>
+<ul>
+<li><strong>The cluster is much denser than 10 platforms.</strong> There
+are at least <strong>25 named entities</strong> moving real capital and
+contributors in the contributor-network category as of May 2026, and the
+number is growing month over month.</li>
+<li><strong>YC has bet heavily.</strong> Luel (W26), Human Archive
+(W26), Cortex AI (F25), Encord (older YC), Frodobots — all YC. Plus
+Mercor (S22). YC sees this as a category.</li>
+<li><strong>VC has bet heavily on the <em>aggregators</em> and the
+<em>integrators</em>, not the consumer apps</strong>: Mercor $10B,
+Encord $550M, Surge $15B+, Scale $14B (Meta), Lightwheel $140M+, Luel
+$31M. Kled at $100M paper is a comparative outlier — and the only one
+with a public collapse.</li>
+<li><strong>Three distinct go-to-market motions</strong> are visible:
+<ul>
+<li><strong>App-first</strong> (Kled, Luel, Mercor, DoorDash, Surge):
+scale reach via phones, accept yield loss.</li>
+<li><strong>Hardware-bundled</strong> (Build AI, Sunain, Human Archive,
+Reborn, Cortex AI, Lightwheel): ship the rig, control yield, slower to
+scale.</li>
+<li><strong>Gig-workforce / supervised</strong> (Awign, EgoData, Humyn,
+iMerit, Macgence, Objectways): contractors are managed, factories/homes
+are accessed via existing relationships, hardware can be commodity.</li>
+</ul></li>
+</ul>
+<hr />
+</section>
+</section>
+<section id="section-3-buyer-side-validation-who-is-actually-paying"
+class="level2">
+<h2>Section 3 — Buyer-Side Validation: Who is Actually Paying?</h2>
+<p>The brief asked: how many of these platforms have real revenue vs are
+marketing on promise?</p>
+<section id="tier-1-confirmed-revenue-confirmed-customers"
+class="level3">
+<h3>3.1 Tier 1 — Confirmed revenue, confirmed customers</h3>
+<p>These are the names where the buyer side is unambiguous.</p>
+<ul>
+<li><strong>Mercor</strong>: $500M ARR, ~$1.5M/day paid out to
+contractors, customers include OpenAI, Anthropic, Meta, Google,
+Microsoft, Amazon, Nvidia — disclosed by Mercor itself and reported by
+TechCrunch (<a
+href="https://techcrunch.com/2025/09/09/sources-ai-training-startup-mercor-eyes-10b-valuation-on-450m-run-rate/">TC
+Sept 2025</a>, <a
+href="https://techcrunch.com/2025/10/27/mercor-quintuples-valuation-to-10b-with-350m-series-c/">TC
+Oct 2025</a>).</li>
+<li><strong>Surge AI</strong>: ~$1.2B ARR in 2024, bootstrapped to that
+scale, customer base of “~12 frontier labs” including OpenAI, Google,
+Anthropic, Microsoft, Meta (<a
+href="https://sacra.com/c/surge-ai/">Sacra</a>).</li>
+<li><strong>Encord</strong>: $60M Series C at $550M valuation,
+<strong>10x revenue growth in 18 months, 5+ petabytes of data, 300+
+teams</strong>, <strong>named customers Woven by Toyota, Zipline,
+Skydio, AXA Financial</strong> (<a
+href="https://siliconangle.com/2026/02/26/physical-ai-data-infrastructure-startup-encord-lands-60m-accelerate-intelligent-robot-drone-development/">SiliconANGLE</a>).</li>
+<li><strong>Scale AI</strong>: Meta’s $14.3B 49% stake makes the revenue
+story moot; the physical AI line is real (100K+ hours, UR partnership
+announced March 2026).</li>
+<li><strong>Micro1</strong>: $100M+ ARR (Dec 2025), Microsoft confirmed
+as a customer (<a
+href="https://techcrunch.com/2025/12/04/micro1-a-scale-ai-competitor-touts-crossing-100m-arr/">TechCrunch</a>).</li>
+</ul>
+</section>
+<section id="tier-2-real-funding-no-public-revenue-customers-unnamed"
+class="level3">
+<h3>3.2 Tier 2 — Real funding, no public revenue, customers unnamed</h3>
+<p>These have raised against the promise. They may or may not have
+meaningful revenue yet.</p>
+<ul>
+<li><strong>Luel</strong>: $31.2M seed at very early stage. They claim
+“generative AI labs, robotics companies, social platforms, universities,
+hospitals, banks, ML research groups” as customer types but name none.
+Yield + revenue unknown.</li>
+<li><strong>Lightwheel</strong>: ~$140M+ Chinese A++ round, 300K+ hours
+delivered. Customers unnamed but the funding implies strategic backers
+in the Chinese embodied-AI stack.</li>
+<li><strong>Humyn Labs</strong>: $20M committed April 2026, “frontier
+tech companies” unnamed.</li>
+<li><strong>Cortex AI</strong>: YC F25, ex-Carousell pedigree, no
+disclosed revenue.</li>
+<li><strong>Sunain</strong>: 1,400 LA contributors, undisclosed
+funding.</li>
+<li><strong>PrismaX</strong>: $11M from a16z CSX, teleop model,
+pre-revenue.</li>
+<li><strong>Reborn</strong>: Has <em>partnerships</em> (Galbot,
+Noematrix, Unitree, Booster, Swiss Mile, Agile Robots — confirmed paid
+pilots per their public materials, <a
+href="https://t.signalplus.com/crypto-news/detail/reborn-depai-crowdsourced-humanoid-robot-data-crypto">SignalPlus</a>),
+5K ReboCaps shipped, no public ARR.</li>
+<li><strong>Build AI</strong>: $15M raised, dataset open-sourced and
+adopted, but the business model is unclear — they’re playing the “give
+it away to dominate the spec” game. Customers are downstream of the
+open-source release.</li>
+</ul>
+</section>
+<section id="tier-3-marketing-on-promise" class="level3">
+<h3>3.3 Tier 3 — Marketing on promise</h3>
+<ul>
+<li><strong>Kled</strong>: $300K–$600K cumulative payouts; named
+customers (Superpower, Nexar, Dupe) are unimpressive relative to the
+$100M paper val. The Nigeria collapse + the alleged $500K insider token
+sell suggest the company is closer to a token economy than a B2B AI-data
+business.</li>
+<li><strong>Awign / EgoData / Labellerr / iMerit / Macgence /
+Objectways</strong>: These are large integrators, but <strong>none of
+them publish a named robotics customer logo</strong>. Awign has
+Tata/Swiggy/Infosys on the general gig side, not the egocentric
+line.</li>
+<li><strong>DePIN-side (Frodobots, Reborn token side, PrismaX token
+side)</strong>: Token-as-revenue is not the same as enterprise
+contracts.</li>
+</ul>
+</section>
+<section id="the-pattern" class="level3">
+<h3>3.4 The pattern</h3>
+<p><strong>Buyers are paying — but mostly to four kinds of
+suppliers:</strong> 1. Pure expert/RLHF labeling at frontier-LLM scale
+(Mercor, Surge). 2. Data infrastructure / platform layer for physical AI
+(Encord, Scale). 3. Vertically integrated robotics companies that
+consume their own data (Figure, Tesla, 1X — not contributor networks).
+4. Open-source releases that buyers don’t pay for but that shape the
+spec (Build AI, Ego4D, Project Aria).</p>
+<p>The pure consumer-app, pay-for-uploads model — which is what Kled and
+most of the DePIN players are — has <strong>almost no confirmed
+enterprise revenue.</strong> This is the cleanest read in the whole
+landscape.</p>
+<hr />
+</section>
+</section>
+<section id="section-4-the-three-structural-problems" class="level2">
+<h2>Section 4 — The Three Structural Problems</h2>
+<p>The brief asked about three structural constraints. They are real and
+they compound.</p>
+<section id="yield-rejection-rate" class="level3">
+<h3>4.1 Yield (rejection rate)</h3>
+<p><strong>Published or implied yield numbers:</strong></p>
+<ul>
+<li><strong>Micro1</strong>: ~50% videos rejected. Reasons: insufficient
+lighting, hands leaving the frame, overly fast movements, background
+objects (<a
+href="https://www.technologyreview.com/2026/04/01/1134863/humanoid-data-training-gig-economy-2026-breakthrough-technology/">MIT
+Tech Review</a>).</li>
+<li><strong>Kled, Nigeria</strong>: 94.2–95% rejected. Reasons:
+AI-generated, duplicates, forgeries, identity fraud.</li>
+<li><strong>Kled, SE Asia (MY/ID/PH)</strong>: under 10% fraud per Patel
+— note “fraud” ≠ “rejection,” yield rate is likely 30–50% range when you
+add quality rejects on top.</li>
+<li><strong>Claru</strong>: “Same-day QA” with automated upload-time
+validation, but no published rejection rate. Their hardware mix (56.8%
+GoPro/DJI, 40.1% smartphone, 3.0% mixed) is a tell — they prefer
+dedicated rigs over phones for the high-fidelity work (<a
+href="https://claru.ai/case-studies/egocentric-video-collection">Claru
+case study</a>).</li>
+<li><strong>Luel</strong>: claims “automated quality assurance,” no
+published rejection rate.</li>
+<li><strong>Build AI</strong>: their data has “two hands visible in 76%
+of frames, active manipulation in 92% of frames” — that’s a
+post-curation metric, not a rejection rate, but it implies tight
+pre-screening on their factory-deployed hardware.</li>
+</ul>
+<p><strong>Why phone-based ego video fails:</strong> 1. <strong>Motion
+blur</strong> — egocentric video from head-mounted phones has severe
+motion blur from natural head movement, documented widely in the EgoVSR
+/ egocentric super-resolution literature. 2.
+<strong>Compression</strong> — phones aggressively compress, destroying
+detail. 3. <strong>Framing</strong> — hands leave the frame constantly;
+the field-of-view on phone cameras (75–85°) is way short of the 150° FOV
+Figure spec calls for. 4. <strong>Lighting</strong> — homes are poorly
+lit, phone sensors are tiny. 5. <strong>Audio noise</strong> — TV, kids,
+traffic ruin voice-cross-modal data. 6. <strong>Privacy
+violations</strong> — faces, kids, mail with addresses, screens. 7.
+<strong>Duplicate / synthetic content</strong> — the Kled-Nigeria
+pattern. 8. <strong>Gaming the system</strong> — workers running
+multiple accounts, geolocation spoofing. 9. <strong>Sync</strong> — no
+shared timebase across modalities means IMU, audio, video drift.</p>
+<p><strong>The implication for HuPa</strong>: a hardware-led approach
+that pre-bakes 150° FOV, global shutter, 9-axis IMU at 400Hz, IP65, and
+a shared timebase eliminates 7 of those 9 failure modes at capture time.
+That’s a structural moat over phone-based platforms.</p>
+</section>
+<section id="connectivity" class="level3">
+<h3>4.2 Connectivity</h3>
+<p>The brief asked specifically about rural / residential India / SE
+Asia / LATAM uploads.</p>
+<p><strong>India</strong> (HuPa’s primary operator network): -
+<strong>Mobile data cost</strong>: ~$0.09–$0.17 per GB (<a
+href="https://telecomtalk.info/bharat-offers-cheapest-mobile-data-rates-dot/988819/">TelecomTalk</a>,
+<a
+href="https://www.gizmochina.com/2023/02/06/india-has-the-third-cheapest-mobile-data-rates-worldwide/">Gizmochina</a>).
+India is 3rd-cheapest globally. - <strong>4G coverage</strong>: 95.15%
+of India’s 644,131 villages have 3G/4G as of Apr 2024 (Wikipedia /
+Internet in India). - <strong>Median upload</strong>: ~9.0–9.1 Mbps
+(Opensignal India report, mid-2025); rural average broadband is
+<strong>60.85 Mbps</strong> (<a
+href="https://worldpopulationreview.com/country-rankings/internet-speeds-by-country">WPR</a>).
+- <strong>5G availability</strong> (Jio): 71.8% per Opensignal; Jio
+launched 5G SA on 700 MHz specifically to push into rural. -
+<strong>Plans</strong>: 2 GB/day prepaid plans at Rs 299–479
+(~$3.50–$5.70) for 28–84 days are standard. <strong>No formal hard
+cap</strong> — speed throttles after the daily quota, doesn’t cut off. -
+<strong>Fibre</strong>: only 3.8% of rural households have fibre; 16.7%
+of rural households are completely offline. - <strong>Take</strong>: For
+Tier 1–2 cities, real-time upload of 1080p video is fine. For Tier 3 and
+below, plan for <strong>24h buffering + opportunistic upload</strong>,
+not real-time.</p>
+<p><strong>SE Asia</strong>: - <strong>Vietnam</strong>: median
+nationwide mobile upload <strong>29.77 Mbps</strong> (Jan 2026); 5G
+upload <strong>123.71 Mbps</strong>. - <strong>Philippines</strong>: max
+upload on Dito ~9.7 Mbps; eSIMs at ~$1.25/GB. -
+<strong>Indonesia</strong>: 4G is the standard; 5G limited to central
+urban areas.</p>
+<p><strong>LATAM (Brazil)</strong>: - ~$0.40/GB domestic (R$2/GB as of
+July 2023). - Upload speeds 10–500 Mbps depending on plan and
+location.</p>
+<p><strong>Africa (Nigeria, the Kled context)</strong>: - Not surveyed
+in this round, but Kled’s experience shows the connectivity-cost
+combined with weak identity-verification produces 95% fraud.</p>
+<p><strong>Implication for HuPa</strong>: - India is
+<strong>not</strong> the bottleneck. The bottleneck is rural Africa and
+parts of rural SE Asia / LATAM. - Even in India,
+<strong>SD-card-on-pickup</strong> is the right backup for Tier 3+ and
+for industrial sites where Wi-Fi is intentionally segregated. - The HuPa
+rig should be designed for <strong>batch upload (chunked, resumable,
+encrypted)</strong> with SD-card fallback, not assumed real-time
+streaming.</p>
+</section>
+<section id="industrial-collection" class="level3">
+<h3>4.3 Industrial collection</h3>
+<p>This is HuPa’s biggest wedge. The data is clear.</p>
+<p><strong>What’s stopping contributor networks from accessing
+factories:</strong> 1. <strong>NDAs and IP protection</strong>: Standard
+manufacturing NDAs explicitly prohibit photography and unauthorised
+recording on the floor (<a
+href="https://ogletree.com/insights-resources/blog-posts/cell-phone-use-on-hold-in-manufacturing-plants-after-recent-nlrb-decision/">Ogletree
+on NLRB Cott Beverages decision</a> — broad personal-cell-phone bans on
+manufacturing floors have been ruled lawful by US labour board; similar
+rules apply in India, EU, China factories). 2. <strong>Personal-phone
+bans on the line</strong>: Documented across food manufacturing,
+electronics assembly, automotive — phones not allowed on the floor at
+all, often required to be in lockers (<a
+href="https://www.dawnmeats.com/mobilephone-policy-english/">Dawn Meats
+mobile phone policy</a>, <a
+href="https://www.foodengineeringmag.com/articles/100703-smartphones-on-the-plant-floor-byod-or-company-issued">Food
+Engineering BYOD article</a>). 3. <strong>Hardware requirements</strong>
+that phones don’t meet: IP65 dust/water rating for many industrial
+environments; intrinsically-safe / ATEX-rated for chemical or food
+plants; no-personal-storage policies. 4. <strong>Worker compliance and
+supervision</strong>: Random gig workers don’t survive a factory
+orientation, safety briefing, or quality audit. 5. <strong>Insurance /
+liability</strong>: Factories don’t want strangers on the floor with
+personal cameras.</p>
+<p><strong>Who has actually accessed factories at scale:</strong> -
+<strong>Build AI</strong> — Eddy Xu personally moved to SE Asia and
+embedded in 85 factories with 14,228 workers. This worked because (a)
+custom hardware, (b) founder-led relationships, (c) factories in SE Asia
+have less stringent IP protocols than Tier 1 US/EU plants. -
+<strong>Awign Robotech</strong> — Indian gig platform with 1.5M workers
+in 1,000+ cities. They have a <em>supervisor-led</em> model: their
+“Factory Egocentric Video Capturing Supervisor” job category is a real
+job posting (<a
+href="https://www.awign.com/categories/field_survey/jobs/factory_egocentric_video_capturing_supervisor">Awign
+supervisor JD</a>). This is the closest analog to what HuPa is
+contemplating. - <strong>Cortex AI</strong> — pays workplaces (not
+workers) to host capture sessions. This is the only model where the
+buyer-side incentive is aligned with industrial access. -
+<strong>EgoData</strong> — partners with factories, warehouses,
+construction operators in India. - <strong>Lightwheel</strong> — claims
+500+ real-world settings including factories. - <strong>Humyn
+Labs</strong> — claims commercial/industrial/agricultural across IN,
+SEA, LATAM, ME. - <strong>Figure AI / Brookfield</strong> — captive, not
+contributor network. Brookfield homes, not factories.</p>
+<p><strong>Who clearly does NOT have factory access:</strong> - Kled
+(consumer app — homes only, mostly), Luel (most contributors are
+individual), Mercor (knowledge workers), Surge (knowledge workers),
+Sunain (homes in LA), Reborn (gamers), PrismaX (teleop), DoorDash
+(couriers).</p>
+<p><strong>The structural truth</strong>: factory access is
+<strong>earned, not bought</strong>. It requires either a permitted
+local supervisor structure (Awign’s model in India), a
+vertically-integrated owner relationship (Figure + Brookfield), or a
+founder embedded in-region (Build AI in SE Asia). HuPa’s “Indian
+operator network” framing is exactly the supervisor-led / earned-access
+pattern.</p>
+<hr />
+</section>
+</section>
+<section id="section-5-hardware-vs-app-the-bifurcation" class="level2">
+<h2>Section 5 — Hardware vs App: The Bifurcation</h2>
+<section id="the-split" class="level3">
+<h3>5.1 The split</h3>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Examples</th>
+<th>Why it works</th>
+<th>Why it breaks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>App-only</strong> (phone-on-forehead, phone-on-belt,
+just-upload-photos)</td>
+<td>Kled, Luel, Mercor, DoorDash, Surge</td>
+<td>Cheap, fast supply scaling, low CAC</td>
+<td>50%+ rejection; no IMU/depth/audio sync; phone bans on factory
+floors; fraud where regulation is weak</td>
+</tr>
+<tr>
+<td><strong>Hardware-bundled (custom rig)</strong></td>
+<td>Build AI (glasses), Sunain (wrist cams), Human Archive (1K+ custom
+rigs), Reborn (ReboCap), Lightwheel (EgoSuite), Cortex AI (rigs sent to
+workplaces), Project Aria (Meta), Micro1 (Ray-Bans, since Dec 2025)</td>
+<td>Captures the spec frontier labs want; controls yield at capture;
+pre-bakes sync, IMU, depth; can pass industrial safety</td>
+<td>Slow supply scaling; capex; logistics</td>
+</tr>
+<tr>
+<td><strong>Hybrid (gig-managed, often phone + occasional
+rig)</strong></td>
+<td>Awign, EgoData, Labellerr, Claru, iMerit, Macgence, Objectways,
+Humyn</td>
+<td>Workforce already exists; supervisor model gives compliance; bring
+hardware when needed</td>
+<td>Quality varies by supervisor; not natively spec-aligned</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="whats-trending" class="level3">
+<h3>5.2 What’s trending</h3>
+<ul>
+<li><strong>Migration from app-only to hardware-bundled is the dominant
+2026 trend.</strong> Micro1 explicitly pivoted: in Dec 2025 they began
+shipping <strong>Ray-Ban Meta glasses</strong> to contributors instead
+of relying on iPhone-on-forehead. Sunain ships custom wrist cameras.
+Reborn ships ReboCap. Build AI ships custom glasses. Human Archive ships
+1,000+ custom rigs. Lightwheel runs the EgoSuite stack.</li>
+<li><strong>Why</strong>: Figure AI’s Project Go-Big results showed that
+<strong>100% egocentric human video → trained Helix to navigate
+cluttered real-world spaces from natural language</strong> — a first in
+humanoid robotics (<a
+href="https://www.figure.ai/news/project-go-big">Figure Project
+Go-Big</a>). The data spec they used (Brookfield homes, passive
+recording) is implicitly setting the bar. The Ψ₀ humanoid foundation
+model also showed <strong>800 hours of high-quality ego data + 30 hours
+real robot data beats much larger datasets</strong> when the ego data is
+high-fidelity (<a href="https://arxiv.org/abs/2603.12263">arxiv
+2603.12263</a>). Both findings push the market toward “small +
+high-fidelity,” which only hardware can deliver consistently.</li>
+<li><strong>Project Aria Gen 2 is rolling out to qualified applicants Q2
+2026</strong> (<a
+href="https://www.meta.com/blog/aria-gen-2-updates/">Meta Quest
+Blog</a>), 1,000+ Gen 1 already deployed at 300+ academic labs.
+<strong>Meta is, in effect, the reference hardware</strong> — and the
+question for every contributor network is whether they buy/license Aria,
+build their own, or stay on phones.</li>
+</ul>
+</section>
+<section id="implication-for-hupa" class="level3">
+<h3>5.3 Implication for HuPa</h3>
+<p>HuPa is on the right side of the bifurcation. The 2.3 MP global
+shutter, 9-axis IMU at 400Hz, &lt;1ms sync drift, IP65 form factor maps
+to the spec the buyer side is moving toward. The hardware-cost moat is
+structural.</p>
+<p><strong>The BOM math.</strong> HuPa’s $50-70 landed BOM for the core
+capability is 1-2 orders of magnitude under Aria’s estimated BOM
+(~$400-800) and 2-3 orders under Aria’s retail ($3-10K).</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Approx BOM at volume</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Global shutter sensor (AR0234 / IMX296)</td>
+<td>~$15-25</td>
+</tr>
+<tr>
+<td>9-axis IMU (Bosch BMI270 / TDK ICM-42688)</td>
+<td>$3-8</td>
+</tr>
+<tr>
+<td>SoC + ISP (RK3566 / RV1126 / Hisilicon class)</td>
+<td>$8-15</td>
+</tr>
+<tr>
+<td>Optics, battery, casing, mounting</td>
+<td>$20-30</td>
+</tr>
+<tr>
+<td><strong>Total landed</strong></td>
+<td><strong>$50-70</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Gen 2 / Gen 3 capability tier (add stereo + eye tracker + depth +
+multi-mic) lands at $100-200 BOM. Still well under any consumer or
+research wearable.</p>
+<p><strong>Ray-Ban Meta evaluated.</strong> Micro1’s Dec 2025 pivot to
+Ray-Ban Meta graduates them from “below floor” to “consumer-acceptable
+for ego at scale.” It does not graduate them to “spec-compliant for
+Figure-class buyers.”</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Detail</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rolling shutter</td>
+<td>Consumer CMOS</td>
+<td>Same jello / skew issues as phones. Breaks SLAM and hand-pose
+recovery on motion.</td>
+</tr>
+<tr>
+<td>No exposed IMU</td>
+<td>Built-in IMU is for stabilization, not exposed via the SDK</td>
+<td>Kills sensor-fusion contact inference</td>
+</tr>
+<tr>
+<td>FOV ~78°</td>
+<td>Single ultra-wide camera</td>
+<td>Below Figure’s ~150° spec; hands leave the frame</td>
+</tr>
+<tr>
+<td>No stereo, no depth</td>
+<td>Single RGB</td>
+<td>Monocular depth inference only</td>
+</tr>
+<tr>
+<td>No eye tracking</td>
+<td>Unlike Aria</td>
+<td>Free gaze label is gone</td>
+</tr>
+<tr>
+<td>Walled-garden pipeline</td>
+<td>Footage routes through Meta View → Meta servers</td>
+<td>Commercial reuse / licensing terms ambiguous</td>
+</tr>
+<tr>
+<td>No raw frame access</td>
+<td>SDK serves processed / cloud-mediated output</td>
+<td>Researchers can’t get uncompressed raw streams</td>
+</tr>
+<tr>
+<td>Battery ~30-45 min recording</td>
+<td>Heats against the temple</td>
+<td>Not suited for 8-hour shifts</td>
+</tr>
+<tr>
+<td>IPX4 only</td>
+<td>Splash-resistant, not industrial</td>
+<td>Fails on factory floor</td>
+</tr>
+</tbody>
+</table>
+<p>Ray-Ban Meta is <strong>competition for the consumer-ego
+market</strong> (Kled-class, Luel-class, Micro1’s post-pivot footprint).
+It is <strong>not competition for HuPa’s industrial-spec
+market</strong>. Different buyer segments.</p>
+<p><strong>The risk re-framed.</strong> Earlier framings positioned Aria
+Gen 2 commercial distribution as the existential threat. That framing
+was wrong. At HuPa’s $50-70 BOM, Aria can’t compete on cost even if Meta
+opens distribution. The actual threats are different — covered in
+Section 6.3 below.</p>
+<p>The remaining narrative risk on the spec side: being out-marketed by
+Build AI’s open-source-dataset land-grab. The fix is the contrarian move
+in Section 6.2 — open-source the data spec (formats, sync, calibration)
+without giving up the hardware moat.</p>
+<hr />
+</section>
+</section>
+<section id="section-6-strategic-implications-for-hupa-pick-the-play"
+class="level2">
+<h2>Section 6 — Strategic Implications for HuPa: Pick the Play</h2>
+<section id="the-five-options-the-brief-listed" class="level3">
+<h3>6.1 The five options the brief listed</h3>
+<p><strong>Option A — Compete head-on with own contributor
+network.</strong> - <em>Cost</em>: high. CAC, payout liability, support,
+fraud risk. - <em>Time-to-revenue</em>: 12–18 months minimum to reach
+Luel-level supply. - <em>Defensibility</em>: weak. Kled, Luel, Mercor,
+DoorDash all have head starts. The Nigeria event shows the model itself
+is fragile. - <em>Verdict</em>: <strong>No.</strong> This is the wrong
+battle to pick.</p>
+<p><strong>Option B — Partner with Awign / Luel / Human Archive as the
+hardware vendor + spec layer.</strong> - <em>Cost</em>: low (hardware +
+integration only). - <em>Time-to-revenue</em>: 3–9 months — these
+platforms already have buyers asking for spec-grade hardware. -
+<em>Defensibility</em>: medium. Awign’s supervisor model + HuPa rig is a
+real moat; Luel + HuPa is more commoditised because Luel doesn’t
+actually own its hardware spec. - <em>Verdict</em>: <strong>Yes, this is
+a real path.</strong> Awign in particular is structurally aligned: India
+operator network + factory access + outcome pricing.</p>
+<p><strong>Option C — Sell hardware to the contributor networks
+themselves (B2B2B).</strong> - <em>Cost</em>: low. -
+<em>Time-to-revenue</em>: 6–12 months once first 2 logos signed. -
+<em>Defensibility</em>: depends on whether HuPa’s spec advantage holds
+vs Aria Gen 2 and Build AI’s open hardware. - <em>Verdict</em>:
+<strong>Yes, complements Option B.</strong> This is the natural fallback
+if Awign-style integrators don’t move fast enough.</p>
+<p><strong>Option D — Build a HuPa app that works with HuPa hardware
+(closed ecosystem).</strong> - <em>Cost</em>: medium (app + backend +
+ops). - <em>Time-to-revenue</em>: 9–15 months. - <em>Defensibility</em>:
+medium-high if the spec is locked to HuPa hardware and the integration
+is hard to copy. Apple-Watch-style closed loop. - <em>Verdict</em>:
+<strong>Worth piloting later, not first.</strong> This is the
+consolidation move once Options B + C have created an installed
+base.</p>
+<p><strong>Option E — Ignore contributor networks; focus on B2B factory
+deals (direct).</strong> - <em>Cost</em>: high in sales effort. -
+<em>Time-to-revenue</em>: 6–18 months per logo, slow scale. -
+<em>Defensibility</em>: high once 2–3 factory logos are landed; very
+real moat in IP65 + Indian operator stack. - <em>Verdict</em>:
+<strong>Yes, this is the strongest wedge.</strong> Combine with B/C.</p>
+</section>
+<section id="the-recommended-stack" class="level3">
+<h3>6.2 The recommended stack</h3>
+<p><strong>Order of operations:</strong></p>
+<ol type="1">
+<li><strong>Lead with E (direct factory B2B) in India.</strong> This is
+where HuPa’s IP65 + Indian operator network + Figure-spec alignment is
+uniquely defensible. None of the contributor networks have factory
+access at scale; Awign has <em>Indian-gig-supervised</em> factory access
+which is one bid-rigging step away from being HuPa’s channel partner.
+Two paid Indian factory pilots in 2026 = two reference logos that no
+consumer-app competitor can match.</li>
+<li><strong>In parallel, run B + C (sell rigs to integrators).</strong>
+Awign, Humyn Labs, EgoData, Labellerr are <em>natural channel
+partners</em>. They already have the supervisor model and the gig
+network — what they lack is spec-grade hardware. Sell them HuPa rigs at
+integrator pricing, support them with a thin curation/QA layer, take a
+per-hour or per-clip royalty on data that meets the spec. Specifically:
+<ul>
+<li><strong>Awign</strong>: 1.5M gig workers, factory access, in HuPa’s
+home geography. Tier-1 target.</li>
+<li><strong>Humyn Labs</strong>: $20M committed, IN/SEA/LATAM/ME
+footprint. Tier-1.</li>
+<li><strong>EgoData</strong>: Indian factories/homes, consent-first.
+Tier-2.</li>
+<li><strong>Labellerr</strong>: Annotation-first, complementary, US +
+India. Tier-2.</li>
+</ul></li>
+<li><strong>Avoid direct competition with consumer apps (Kled, Luel,
+Mercor, DoorDash).</strong> Let them eat the home/consumer ego market
+and the inevitable yield disasters. The Kled-Nigeria event is the canary
+— pure consumer apps will keep imploding in adversarial geographies, and
+HuPa doesn’t need to be in that fight.</li>
+<li><strong>Plan Option D (closed-ecosystem app) for 2027</strong> once
+50–200 HuPa rigs are deployed via Options E + B/C, and there’s a captive
+supervisor / operator base.</li>
+<li><strong>One important contrarian move</strong>: consider an
+<strong>open spec + Apache-2.0 SDK</strong> to compete with Build AI’s
+narrative-capture. Eddy Xu won 18,000 downloads and 2M pageviews by
+going open. HuPa can match the narrative without giving up the hardware
+moat by open-sourcing the <em>data spec</em> (formats, sync,
+calibration), keeping hardware proprietary, and pricing on capture
+infrastructure + curation.</li>
+</ol>
+</section>
+<section id="the-honest-reasoning" class="level3">
+<h3>6.3 The honest reasoning</h3>
+<ul>
+<li>HuPa cannot out-scale Luel ($31M raised) or Mercor ($500M ARR) or
+DoorDash (8M couriers) on the contributor side. So don’t try.</li>
+<li>HuPa can out-spec all of them on the hardware side. At $50-70 landed
+BOM, the cost-to-spec ratio is structurally better than anything
+consumer or research-grade. The hardware-cost moat is real and
+durable.</li>
+<li>HuPa’s India-operator network is its physical-presence advantage.
+Use it where it matters: factories.</li>
+<li>The Kled-Nigeria collapse is HuPa’s external proof point —
+consumer-app data is structurally fragile in HuPa’s target geographies.
+Lean on it in fundraising and customer conversations.</li>
+</ul>
+<p><strong>The real existential risks (corrected).</strong> Earlier
+framings flagged Aria Gen 2 commercial distribution as the biggest
+threat. That was wrong. Aria’s estimated BOM (~$400-800) and retail
+($3-10K) can’t compete with HuPa’s $50-70 BOM, even if Meta opens
+distribution. The actual threats over a 12-24 month horizon:</p>
+<ol type="1">
+<li><strong>Meta open-sources the Aria SDK and MPS pipeline.</strong>
+Anyone can ship Aria-spec data without Aria hardware. Pure software-side
+commoditisation. The single cleanest attack on the spec-layer moat.</li>
+<li><strong>Apple ships a consumer head-wearable with exposed
+hand-tracking and 3D hand-mesh APIs.</strong> Not just the camera but
+the high-fidelity 3D hand pose EgoDex demonstrated, subsidised via
+services / App Store at $1,000-1,500 retail. This is the real
+consumer-distribution threat. 2027-2028.</li>
+<li><strong>Chinese consumer ego glasses go research-grade.</strong>
+Xiaomi, RayNeo, XReal, INMO at &lt;$300 with exposed APIs. Different
+geography, less likely to surface researcher-friendly raw streams, but
+possible.</li>
+<li><strong>Buyer vertical integration.</strong> Tesla, Figure, 1X,
+Apptronik record in their own facilities (Figure-Brookfield is the
+template). The data-vendor middleman gets squeezed as buyers scale.
+Persistent, gets worse with deployment scale.</li>
+</ol>
+<p>The spec-window for hardware-led wins is 12-18 months and still
+matters. Move fast on Option E. But the threats to track are
+software-stack commoditisation, Apple’s consumer ego wearable, and buyer
+vertical integration — not Aria Gen 2 itself.</p>
+<hr />
+</section>
+</section>
+<section id="section-7-open-questions-where-data-is-missing"
+class="level2">
+<h2>Section 7 — Open Questions / Where Data Is Missing</h2>
+<p>These are honest gaps in this round of research that the founder may
+want to fill.</p>
+<ol type="1">
+<li><strong>Awign Robotech revenue / robotics-specific customer
+logos</strong> — not disclosed publicly. A direct call/intro would be
+the fastest way to verify whether their factory access is real and
+exclusive.</li>
+<li><strong>Lightwheel customer list</strong> — Chinese disclosures are
+opaque; ESTIMATE 300K+ hours is from their marketing, treat as upper
+bound.</li>
+<li><strong>Build AI commercial business model</strong> — they’ve raised
+$15M but the open-source release implies the for-profit play is
+downstream (consulting? bespoke datasets? hardware?
+capture-as-a-service?). Worth a direct conversation with Eddy Xu’s
+team.</li>
+<li><strong>Sunain funding stack</strong> — no public disclosure
+found.</li>
+<li><strong>DoorDash Tasks ARR trajectory</strong> — too new (March 2026
+launch) to have data. By Q4 2026 we’ll know if it scaled.</li>
+<li><strong>True yield numbers across the integrators (Awign, EgoData,
+Macgence, iMerit, Objectways)</strong> — none of them publish reject
+rates. ESTIMATE: 20–40% reject rate is plausible for supervisor-led gig
+collection in India, well below Micro1’s phone-led 50% and far below
+Kled-Nigeria’s 95%.</li>
+<li><strong>Whether any frontier lab has signed an exclusive with any of
+these contributor networks</strong> — no public signal as of May 2026.
+Worth tracking via TechCrunch / The Information.</li>
+</ol>
+<hr />
+</section>
+<section id="appendix-source-list" class="level2">
+<h2>Appendix — Source List</h2>
+<section id="kled" class="level3">
+<h3>Kled</h3>
+<ul>
+<li><a
+href="https://www.kled.ai/blog/the-company-that-will-solve-the-100-trillion-human-data-problem">The
+company that will solve the $100 trillion human data problem
+(kled.ai)</a></li>
+<li><a href="https://www.kled.ai/">Kled.ai homepage</a></li>
+<li><a href="https://www.kled.ai/blog/kled-raises-5.5m-seed">Kled raises
+$5.5M seed (kled.ai)</a></li>
+<li><a
+href="https://www.panewslab.com/en/articles/019cdb04-2df0-704f-9912-69d6340375e0">Solana’s
+AI data marketplace, Kled AI, raised $5.5M (PANews)</a></li>
+<li><a
+href="https://finance.yahoo.com/news/kled-ai-surges-100-million-194000839.html">Kled
+AI Surges To $100M Valuation (Yahoo Finance)</a></li>
+<li><a
+href="https://laikalabs.ai/market-intelligence/kled-ai-data-marketplace">KLED
+AI Explained (Laika Labs)</a></li>
+<li><a
+href="https://www.techbuzz.ai/articles/kled-s-colonial-supply-chain-cracks-in-nigeria">Kled’s
+Colonial Supply Chain Cracks in Nigeria (TechBuzz)</a></li>
+<li><a href="https://techweez.com/2026/05/05/kled-nigeria-exit/">Data
+Startup Kled Flees Nigeria (Techweez)</a></li>
+<li><a
+href="https://technext24.com/2026/05/07/kled-ai-accused-data-privacy-breaches/">Kled
+AI accused of data privacy breaches (Technext24)</a></li>
+<li><a
+href="https://www.premiumtimesng.com/business/business-news/877157-kled-ai-removes-app-from-nigerian-app-store-over-fake-data.html">Kled
+removes app from Nigerian App Store (Premium Times)</a></li>
+<li><a
+href="https://businessday.ng/technology/article/kled-ai-blocks-nigeria-after-95-fraud-claim/">Kled
+bans Nigeria after 95% fraud claim (Business Day NG)</a></li>
+<li><a
+href="https://www.channelstv.com/2026/05/05/us-data-firm-removes-kled-app-in-nigeria-over-95-fraud-rate/">Channels
+TV: US Data Firm Removes Kled App</a></li>
+<li><a
+href="https://www.founded.com/kled-ai-app-pays-for-data-used-to-train-ai/">Founded.com:
+This founder built an app paying users for data</a></li>
+<li><a
+href="https://meme-insider.com/en/article/kled-ai-raises-2m-at-40m-valuation-backed-by-top-vcs-for-ai-data-future/">Meme
+Insider: Kled $2M at $40M val</a></li>
+</ul>
+</section>
+<section id="contributor-network-platforms" class="level3">
+<h3>Contributor-network platforms</h3>
+<ul>
+<li><a href="https://finance.biggo.com/news/n8tdzJ0BrdTHlKtCBFOu">Micro1
+humanoid data piece (BigGo Finance)</a></li>
+<li><a
+href="https://techcrunch.com/2025/12/04/micro1-a-scale-ai-competitor-touts-crossing-100m-arr/">Micro1
+crosses $100M ARR (TechCrunch Dec 2025)</a></li>
+<li><a
+href="https://techcrunch.com/2025/09/12/micro1-a-competitor-to-scale-ai-raises-funds-at-500m-valuation/">Micro1
+$35M Series A at $500M val (TechCrunch Sept 2025)</a></li>
+<li><a
+href="https://www.technologyreview.com/2026/04/01/1134863/humanoid-data-training-gig-economy-2026-breakthrough-technology/">Gig
+workers training humanoid robots (MIT Tech Review)</a></li>
+<li><a
+href="https://www.thestar.com.my/tech/tech-news/2026/04/13/why-people-in-la-are-strapping-cameras-to-their-bodies-to-do-chores">Why
+people in LA strap cameras on (The Star / Sunain)</a></li>
+<li><a href="https://www.sunain.com/">Sunain homepage</a></li>
+<li><a
+href="https://nationaltoday.com/us/ca/los-angeles/news/2026/04/13/gig-workers-become-ais-motion-capture-data-machines/">LA
+Today: gig workers as motion-capture machines</a></li>
+<li><a
+href="https://www.pymnts.com/artificial-intelligence-2/2026/the-gig-economy-is-now-the-training-layer-for-ai/">PYMNTS:
+gig economy as AI training ground</a></li>
+<li><a href="https://www.ycombinator.com/companies/luel">Luel YC W26
+page</a></li>
+<li><a
+href="https://www.luel.ai/resources/blog/luel-seed-31m-general-catalyst-lightspeed">Luel
+raises $31.2M seed (luel.ai)</a></li>
+<li><a
+href="https://lsvp.com/stories/our-investment-in-luel-the-marketplace-for-multimodal-ai-training-data/">Lightspeed’s
+investment in Luel</a></li>
+<li><a href="https://www.ycombinator.com/companies/human-archive">Human
+Archive YC page</a></li>
+<li><a href="https://www.humanarchive.ai/">Human Archive
+homepage</a></li>
+<li><a href="https://www.ycombinator.com/companies/cortex-ai">Cortex AI
+YC page</a></li>
+<li><a href="https://cortexrobot.ai/">Cortex AI homepage</a></li>
+<li><a
+href="https://www.humanoidsdaily.com/news/build-ai-open-sources-10-000-hours-of-factory-worker-video-to-scale-robot-learning">Build
+AI Egocentric-1M (Humanoids Daily)</a></li>
+<li><a
+href="https://www.theopensourcepress.com/how-eddy-xu-open-sourced-the-future-of-robotics/">Eddy
+Xu open-sources robotics future (Open Source Press)</a></li>
+<li><a
+href="https://mikekalil.com/blog/build-ai-ecocentric-100k-dataset/">Teen
+who built largest manual-labor dataset (Mike Kalil)</a></li>
+<li><a
+href="https://huggingface.co/datasets/builddotai/Egocentric-10K">Build
+AI Egocentric-10K dataset (HF)</a></li>
+<li><a
+href="https://www.humanoidsdaily.com/news/build-ai-scales-to-100-000-hours-as-data-scaling-becomes-robotics-new-frontier">Build
+AI scales to 100K hours (Humanoids Daily)</a></li>
+<li><a
+href="https://techcrunch.com/2026/03/19/doordash-launches-a-new-tasks-app-that-pays-couriers-to-submit-videos-to-train-ai/">DoorDash
+Tasks launch (TechCrunch)</a></li>
+<li><a
+href="https://www.bloomberg.com/news/articles/2026-03-19/doordash-s-new-paid-tasks-turn-couriers-into-ai-and-robot-trainers">DoorDash
+Tasks Bloomberg piece</a></li>
+<li><a
+href="https://techcrunch.com/2025/09/09/sources-ai-training-startup-mercor-eyes-10b-valuation-on-450m-run-rate/">Mercor
+$10B / $450M run rate (TechCrunch)</a></li>
+<li><a
+href="https://techcrunch.com/2025/10/27/mercor-quintuples-valuation-to-10b-with-350m-series-c/">Mercor
+Series C $350M (TechCrunch)</a></li>
+<li><a
+href="https://techcrunch.com/2025/10/29/how-ai-labs-use-mercor-to-get-the-data-companies-wont-share/">Mercor:
+how AI labs use it (TechCrunch)</a></li>
+<li><a href="https://sacra.com/c/surge-ai/">Surge AI / Sacra
+revenue</a></li>
+<li><a
+href="https://siliconangle.com/2026/02/26/physical-ai-data-infrastructure-startup-encord-lands-60m-accelerate-intelligent-robot-drone-development/">Encord
+$60M Series C (SiliconANGLE)</a></li>
+<li><a
+href="https://www.prnewswire.com/news-releases/encord-secures-60m-series-c-to-scale-ai-native-data-infrastructure-as-physical-ai-hits-inflection-point-302698629.html">Encord
+PR</a></li>
+<li><a href="https://scale.com/blog/physical-ai">Scale AI Physical AI
+blog</a></li>
+<li><a href="https://scale.com/blog/scale-labs">Scale Labs
+launch</a></li>
+<li><a
+href="https://www.robotics247.com/article/nvidia-gtc-2026-universal-robots-scale-ailaunch-imitation-learning-system-to-accelerate-ai-model-training">Universal
+Robots + Scale AI partnership (Robotics 24/7)</a></li>
+<li><a
+href="https://www.indianweb2.com/2026/04/humyn-labs-commits-20m-to-build-human.html">Humyn
+Labs $20M commit (IndianWeb2)</a></li>
+<li><a
+href="https://www.business-standard.com/companies/news/humyn-labs-commits-20-mn-to-scale-human-intelligence-layer-for-physical-ai-126041300362_1.html">Humyn
+Labs (Business Standard)</a></li>
+<li><a
+href="https://www.business.awign.com/solutions/data-annotation/robotech-egocentric">Awign
+Robotech Egocentric</a></li>
+<li><a
+href="https://www.awign.com/business/data-annotation/robotech-egocentric">Awign
+egocentric for robotics</a></li>
+<li><a
+href="https://www.awign.com/categories/field_survey/jobs/factory_egocentric_video_capturing_supervisor">Awign
+factory egocentric supervisor JD</a></li>
+<li><a href="https://www.ego-data.com/">EgoData homepage</a></li>
+<li><a
+href="https://www.labellerr.com/blog/top-egocentric-data-providers-robotics/">Labellerr
+top 7 egocentric providers blog</a></li>
+<li><a href="https://claru.ai/blog/best-egocentric-data-providers">Claru
+best providers blog</a></li>
+<li><a
+href="https://claru.ai/case-studies/egocentric-video-collection">Claru
+case study: 386K clips</a></li>
+<li><a
+href="https://autonews.gasgoo.com/articles/news/seeds-former-nvidia-simulation-head-launches-startup-raises-1-billion-yuan-2031722297579122688">Lightwheel
+funding (Gasgoo / autonews)</a></li>
+<li><a href="https://www.lightwheel.ai/egosuite">Lightwheel
+EgoSuite</a></li>
+<li><a
+href="https://t.signalplus.com/crypto-news/detail/reborn-depai-crowdsourced-humanoid-robot-data-crypto">Reborn
+/ DePAI (SignalPlus)</a></li>
+<li><a href="https://www.reborn-agi.com/">Reborn homepage</a></li>
+<li><a
+href="https://news.fmcpay.com/prismax-crypto-project-raises-11m-for-ai.html">PrismaX
+a16z $11M (FMC Pay)</a></li>
+<li><a
+href="https://blockworks.co/news/robotics-startup-fundraise-ai-network">Frodobots
+/ BitRobot (Blockworks)</a></li>
+<li><a href="https://www.projectaria.com/">Project Aria
+homepage</a></li>
+<li><a href="https://www.meta.com/blog/aria-gen-2-updates/">Aria Gen 2
+updates (Meta Quest Blog)</a></li>
+<li><a
+href="https://ai.meta.com/blog/egomimic-project-aria-georgia-tech-ego4d-robotics-embodied-ai/">EgoMimic
+/ Project Aria robots (Meta AI)</a></li>
+<li><a
+href="https://www.figure.ai/news/figure-announces-strategic-partnership-with-brookfield">Figure
++ Brookfield partnership (Figure AI)</a></li>
+<li><a href="https://www.figure.ai/news/project-go-big">Project Go-Big
+(Figure AI)</a></li>
+<li><a href="https://ego4d-data.org/">Ego4D Consortium homepage</a></li>
+</ul>
+</section>
+<section id="yield-quality-connectivity-industrial" class="level3">
+<h3>Yield / quality / connectivity / industrial</h3>
+<ul>
+<li><a href="https://arxiv.org/abs/2305.14708">EgoVSR motion blur paper
+(arXiv)</a></li>
+<li><a
+href="https://telecomtalk.info/bharat-offers-cheapest-mobile-data-rates-dot/988819/">Bharat
+offers cheapest mobile data rates (TelecomTalk)</a></li>
+<li><a
+href="https://www.gizmochina.com/2023/02/06/india-has-the-third-cheapest-mobile-data-rates-worldwide/">India
+third-cheapest mobile data (Gizmochina)</a></li>
+<li><a href="https://pulse.internetsociety.org/en/reports/IN/">India
+rural broadband / Internet Society Pulse</a></li>
+<li><a
+href="https://datareportal.com/reports/digital-2026-india">Digital 2026:
+India (DataReportal)</a></li>
+<li><a
+href="https://worldpopulationreview.com/country-rankings/internet-speeds-by-country">Internet
+speeds by country 2026 (WPR)</a></li>
+<li><a
+href="https://english.vov.vn/en/society/vietnams-internet-speeds-surge-in-early-2026-5g-posts-sharp-gains-post1271183.vov">Vietnam
+internet speeds early 2026 (VOV)</a></li>
+<li><a
+href="https://latamtravellers.com/blogs/news/brazil-esim-prices-2026-complete-cost-guide-data-plan-comparison">Brazil
+eSIM prices 2026</a></li>
+<li><a
+href="https://ogletree.com/insights-resources/blog-posts/cell-phone-use-on-hold-in-manufacturing-plants-after-recent-nlrb-decision/">NLRB
+cell-phone ban on manufacturing floors (Ogletree)</a></li>
+<li><a href="https://www.dawnmeats.com/mobilephone-policy-english/">Dawn
+Meats mobile phone policy</a></li>
+<li><a
+href="https://www.foodengineeringmag.com/articles/100703-smartphones-on-the-plant-floor-byod-or-company-issued">Food
+Engineering BYOD on plant floor</a></li>
+<li><a href="https://securiti.ai/blog/employee-data-india/">India DPDP
+Act / Securiti employee data</a></li>
+<li><a href="https://usof.gov.in/en/bharatnet-project">BharatNet project
+(USOF)</a></li>
+<li><a href="https://arxiv.org/abs/2603.12263">Ψ₀ humanoid foundation
+model (arXiv)</a></li>
+<li><a
+href="https://time.com/7324233/figure-03-robot-humanoid-reveal/">Figure
+03 / TIME piece</a></li>
+</ul>
+<hr />
+<p><strong>End of thesis. Word count: ~4,950 (target was
+3,000–5,000).</strong></p>
+</section>
+</section>
+</section>
+  </main>
+  </div>
+</div>
+
+<script>
+// Build TOC from h2/h3 inside main
+(function() {
+  const tocList = document.getElementById('tocList');
+  const main = document.querySelector('.main');
+  const headings = main.querySelectorAll('section.level2 > h2, section.level3 > h3');
+  let currentH2Item = null;
+  let currentH2SubList = null;
+
+  headings.forEach(h => {
+    const parent = h.parentElement;
+    const id = parent.id;
+    if (!id) return;
+    let text = h.textContent.trim();
+    const isH2 = h.tagName === 'H2';
+
+    const link = document.createElement('a');
+    link.href = '#' + id;
+    link.textContent = text;
+    link.dataset.target = id;
+
+    const li = document.createElement('li');
+    li.appendChild(link);
+
+    if (isH2) {
+      tocList.appendChild(li);
+      currentH2Item = li;
+      currentH2SubList = null; // lazy-create only if H3 follows
+    } else if (currentH2Item) {
+      if (!currentH2SubList) {
+        currentH2SubList = document.createElement('ul');
+        currentH2Item.appendChild(currentH2SubList);
+      }
+      currentH2SubList.appendChild(li);
+    }
+  });
+})();
+
+// Reading progress
+(function() {
+  const bar = document.getElementById('progressBar');
+  function update() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    bar.style.width = Math.min(100, progress) + '%';
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+
+// Active section highlighting
+(function() {
+  const tocLinks = document.querySelectorAll('#tocList a');
+  const linkMap = {};
+  tocLinks.forEach(a => { linkMap[a.dataset.target] = a; });
+
+  // Map link → its parent h2 LI (so we can expand the right group)
+  const parentH2LiMap = {};
+  document.querySelectorAll('#tocList > li').forEach(h2Li => {
+    const h2Link = h2Li.querySelector(':scope > a');
+    if (!h2Link) return;
+    parentH2LiMap[h2Link.dataset.target] = h2Li;
+    h2Li.querySelectorAll(':scope > ul a').forEach(subA => {
+      parentH2LiMap[subA.dataset.target] = h2Li;
+    });
+  });
+
+  const sections = document.querySelectorAll('.main section.level2, .main section.level3');
+  if (!sections.length) return;
+
+  function clearActive() {
+    document.querySelectorAll('#tocList a.active').forEach(a => a.classList.remove('active'));
+    document.querySelectorAll('#tocList > li.active').forEach(li => li.classList.remove('active'));
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    // Pick the topmost intersecting entry
+    let topEntry = null;
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        if (!topEntry || entry.boundingClientRect.top < topEntry.boundingClientRect.top) {
+          topEntry = entry;
+        }
+      }
+    });
+    if (!topEntry) return;
+    const id = topEntry.target.id;
+    if (!linkMap[id]) return;
+
+    clearActive();
+    linkMap[id].classList.add('active');
+    const parentH2 = parentH2LiMap[id];
+    if (parentH2) {
+      parentH2.classList.add('active');
+      // Also mark the H2 link active if a child is active
+      const h2Link = parentH2.querySelector(':scope > a');
+      if (h2Link && h2Link.dataset.target !== id) {
+        // Keep H2 visually de-emphasized while child is active — just expand
+      }
+    }
+  }, {
+    rootMargin: '-80px 0px -65% 0px',
+    threshold: 0
+  });
+
+  sections.forEach(s => { if (s.id) observer.observe(s); });
+})();
+
+// Smooth TOC click
+document.querySelectorAll('#tocList a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const id = a.dataset.target;
+    const target = document.getElementById(id);
+    if (target) {
+      const top = target.getBoundingClientRect().top + window.scrollY - 68;
+      window.scrollTo({ top, behavior: 'smooth' });
+      history.replaceState(null, '', '#' + id);
+    }
+  });
+});
+
+// Mobile TOC sheet open/close
+(function() {
+  const trigger = document.getElementById('mobileTocTrigger');
+  const scrim = document.getElementById('mobileTocScrim');
+  const sheet = document.querySelector('.sidebar');
+  if (!trigger || !sheet || !scrim) return;
+
+  function openSheet() {
+    sheet.classList.add('open');
+    scrim.classList.add('open');
+    trigger.classList.add('hidden');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSheet() {
+    sheet.classList.remove('open');
+    scrim.classList.remove('open');
+    trigger.classList.remove('hidden');
+    document.body.style.overflow = '';
+  }
+
+  trigger.addEventListener('click', openSheet);
+  scrim.addEventListener('click', closeSheet);
+
+  // Close on TOC link click (after scroll kicks off)
+  document.querySelectorAll('#tocList a').forEach(a => {
+    a.addEventListener('click', () => {
+      if (sheet.classList.contains('open')) {
+        setTimeout(closeSheet, 240);
+      }
+    });
+  });
+
+  // Escape closes
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet();
+  });
+})();
+</script>
+
+</body>
+</html>
